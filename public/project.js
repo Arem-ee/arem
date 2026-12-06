@@ -39,10 +39,11 @@ let swappingTimeout = null;
  * Also used to build the nav-less replica inside the portal (Section 3 & Problem 2)
  */
 function renderHero(project, index) {
-  const accent = project.accent || "#9BAA97";
-  const heroBg = `radial-gradient(130% 100% at 50% 0%, ${accent}16 0%, var(--bg) 62%)`;
-  const num = typeof index === "number" ? String(index + 1).padStart(2, "0") : "";
-  return `
+  try {
+    const accent = project.accent || "#9BAA97";
+    const heroBg = `radial-gradient(130% 100% at 50% 0%, ${accent}16 0%, var(--bg) 62%)`;
+    const num = typeof index === "number" ? String(index + 1).padStart(2, "0") : "";
+    return `
     <section class="project-hero-screen" id="hero" style="background: ${heroBg};">
       <div class="project-hero-content">
         <div class="project-hero-main">
@@ -69,6 +70,10 @@ function renderHero(project, index) {
       </div>
     </section>
   `;
+  } catch (e) {
+    console.error("[renderHero] Error:", e);
+    return '<section class="project-hero-screen"><h1>Project</h1></section>';
+  }
 }
 
 /**
@@ -86,34 +91,41 @@ function swapTo(nextSlug) {
  * Exactly builds any of the 5 projects and dual gates (previous and next)
  */
 function mountProject(slug, { animateIntro = false } = {}) {
+  console.log('[mountProject] Starting for slug:', slug);
   try {
     const SITE = window.SITE;
     if (!SITE || !SITE.projects || SITE.projects.length === 0) {
+      console.error('[mountProject] No SITE data, redirecting to 404');
       window.location.href = "404.html";
       return;
     }
 
     const project = SITE.projects.find((p) => p.slug === slug);
     if (!project) {
+      console.error('[mountProject] Project not found for slug:', slug);
       window.location.href = "404.html";
       return;
     }
 
-  const currentIndex = SITE.projects.findIndex((p) => p.slug === slug);
-  const nextIndex = (currentIndex + 1) % SITE.projects.length;
-  const nextProject = SITE.projects[nextIndex];
-  const prevIndex = (currentIndex - 1 + SITE.projects.length) % SITE.projects.length;
-  const prevProject = SITE.projects[prevIndex];
+    console.log('[mountProject] Project found:', project.title);
+    const currentIndex = SITE.projects.findIndex((p) => p.slug === slug);
+    const nextIndex = (currentIndex + 1) % SITE.projects.length;
+    const nextProject = SITE.projects[nextIndex];
+    const prevIndex = (currentIndex - 1 + SITE.projects.length) % SITE.projects.length;
+    const prevProject = SITE.projects[prevIndex];
 
-  const root = document.getElementById("project-root");
-  if (!root) return;
+const root = document.getElementById("project-root");
+  if (!root) {
+    console.error("[mountProject] #project-root element not found");
+    return;
+  }
 
-  // Case-study image slots: overview (Block A), two process shots (Block C), result (Block D).
-  // Falls back to the cover image until dedicated screenshots are provided in content.js.
-  const imgOverview = project.overviewImage || project.image;
-  const imgProcess1 = project.processImage1 || project.image;
-  const imgProcess2 = project.processImage2 || project.image;
-  const imgResult = project.resultImage || project.image;
+    // Case-study image slots: overview (Block A), two process shots (Block C), result (Block D).
+    // Falls back to the cover image until dedicated screenshots are provided in content.js.
+    const imgOverview = project.overviewImage || project.image;
+    const imgProcess1 = project.processImage1 || project.image;
+    const imgProcess2 = project.processImage2 || project.image;
+    const imgResult = project.resultImage || project.image;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -147,21 +159,45 @@ function mountProject(slug, { animateIntro = false } = {}) {
   `;
 
   // Displacement transition setup
-  let displacementGL = null;
-  let displacementProgram = null;
-  let displacementUniforms = null;
   let displacementTextures = {};
 
   function initDisplacementTransition() {
-    if (typeof WebGLRenderingContext === "undefined") return;
+    // Always define render functions with no-op fallbacks, in case WebGL unavailable
+    window.renderDisplacementBack = (progress) => {
+      const fromEl = document.getElementById("displacement-canvas-back");
+      const toEl = document.getElementById("displacement-canvas-forward");
+      if (fromEl && toEl) {
+        fromEl.style.opacity = 1 - progress;
+        toEl.style.opacity = progress;
+      }
+    };
+    window.renderDisplacementForward = (progress) => {
+      const fromEl = document.getElementById("displacement-canvas-back");
+      const toEl = document.getElementById("displacement-canvas-forward");
+      if (fromEl && toEl) {
+        fromEl.style.opacity = 1 - progress;
+        toEl.style.opacity = progress;
+      }
+    };
+
+    if (typeof WebGLRenderingContext === "undefined") {
+      console.warn("WebGL not supported, skipping displacement transition");
+      return;
+    }
 
     const backCanvas = document.getElementById("displacement-canvas-back");
     const forwardCanvas = document.getElementById("displacement-canvas-forward");
-    if (!backCanvas || !forwardCanvas) return;
+    if (!backCanvas || !forwardCanvas) {
+      console.warn("Displacement canvas elements not found");
+      return;
+    }
 
     function createGL(canvas) {
       const gl = canvas.getContext("webgl", { alpha: true, antialias: true, preserveDrawingBuffer: false });
-      if (!gl) return null;
+      if (!gl) {
+        console.warn("WebGL context creation failed");
+        return null;
+      }
       return gl;
     }
 
@@ -324,10 +360,51 @@ function mountProject(slug, { animateIntro = false } = {}) {
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
-      // Store render functions for ScrollTrigger
-      window.renderDisplacementBack = (progress) => render(backGL, displacementTextures.back, progress);
-      window.renderDisplacementForward = (progress) => render(forwardGL, displacementTextures.forward, progress);
-    }).catch(err => console.error("Displacement texture load error:", err));
+      // Store render functions for ScrollTrigger — always defined, no-op if WebGL failed
+      window.renderDisplacementBack = (progress) => {
+        if (backGL && displacementTextures.back?.disp) {
+          return render(backGL, displacementTextures.back, progress);
+        }
+        // Fallback: simple crossfade when displacement unavailable
+        const fromEl = document.getElementById("displacement-canvas-back");
+        const toEl = document.getElementById("displacement-canvas-forward");
+        if (fromEl && toEl) {
+          fromEl.style.opacity = 1 - progress;
+          toEl.style.opacity = progress;
+        }
+      };
+      window.renderDisplacementForward = (progress) => {
+        if (forwardGL && displacementTextures.forward?.disp) {
+          return render(forwardGL, displacementTextures.forward, progress);
+        }
+        // Fallback: simple crossfade when displacement unavailable
+        const fromEl = document.getElementById("displacement-canvas-back");
+        const toEl = document.getElementById("displacement-canvas-forward");
+        if (fromEl && toEl) {
+          fromEl.style.opacity = 1 - progress;
+          toEl.style.opacity = progress;
+        }
+      };
+    }).catch(err => {
+      console.error("Displacement texture load error:", err);
+      // Ensure render functions fall back to simple crossfade
+      window.renderDisplacementBack = (progress) => {
+        const fromEl = document.getElementById("displacement-canvas-back");
+        const toEl = document.getElementById("displacement-canvas-forward");
+        if (fromEl && toEl) {
+          fromEl.style.opacity = 1 - progress;
+          toEl.style.opacity = progress;
+        }
+      };
+      window.renderDisplacementForward = (progress) => {
+        const fromEl = document.getElementById("displacement-canvas-back");
+        const toEl = document.getElementById("displacement-canvas-forward");
+        if (fromEl && toEl) {
+          fromEl.style.opacity = 1 - progress;
+          toEl.style.opacity = progress;
+        }
+      };
+    });
   }
 
   // (a) set swapping = true, call ctx.revert() and ScrollTrigger.clearScrollMemory()
@@ -338,6 +415,8 @@ function mountProject(slug, { animateIntro = false } = {}) {
   if (typeof ScrollTrigger !== "undefined") {
     ScrollTrigger.clearScrollMemory();
   }
+
+  console.log('[mountProject] Setting root.innerHTML, prefersReducedMotion:', prefersReducedMotion);
 
   if (prefersReducedMotion) {
     // Problem 2.5: Reduced motion - do not render portal-back (LAND = 0)
@@ -406,6 +485,7 @@ function mountProject(slug, { animateIntro = false } = {}) {
         </a>
       </div>
     `;
+    console.log('[mountProject] Reduced motion innerHTML set, length:', root.innerHTML.length);
   } else {
     root.innerHTML = `
       <!-- PROBLEM 2: PORTAL BACK (DISPLACEMENT REVEAL GATE FOR PREVIOUS PROJECT) -->
@@ -417,6 +497,7 @@ function mountProject(slug, { animateIntro = false } = {}) {
           <canvas class="displacement-canvas" id="displacement-canvas-back" width="1920" height="1080"></canvas>
           <div class="portal-next-label" id="portal-back-label">
             Previous: ${prevProject.title}
+          </div>
           </div>
         </div>
       </section>
@@ -494,23 +575,29 @@ function mountProject(slug, { animateIntro = false } = {}) {
 
       <!-- SECTION 6: FOOTER (full-width) -->
       <footer class="site-footer">
+        <div class="footer-cta">
+          <span class="footer-cta__label">[ Ready when you are ]</span>
+          <a class="footer-cta__link" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+        </div>
         <div class="footer-inner">
           <div class="footer-brand">
             <span class="footer-logo"><img src="assets/logo.svg" alt="" class="footer-logo-mark" width="24" height="24"><span class="footer-logo-text">Arem</span></span>
-            <p class="footer-sentence">Based in Nigeria, open to the right project.</p>
+            <p class="footer-sentence">Working remotely, open to the right project.</p>
+            <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work</p>
           </div>
           <div class="footer-links">
             <div class="footer-nav-col">
-              <h4 class="footer-nav-title">Pages</h4>
+              <h3 class="footer-nav-title">Pages</h3>
               <ul class="footer-link-list" id="footer-pages-list">
                 <li><a href="index.html#work" class="footer-link">Work</a></li>
+                <li><a href="index.html#statement" class="footer-link">About</a></li>
                 <li><a href="design.html" class="footer-link">Design</a></li>
                 <li><a href="writing.html" class="footer-link">Writing</a></li>
                 <li><a href="#contact" class="footer-link">Contact</a></li>
               </ul>
             </div>
             <div class="footer-nav-col">
-              <h4 class="footer-nav-title">Social</h4>
+              <h3 class="footer-nav-title">Social</h3>
               <ul class="footer-link-list" id="footer-social-list">
                 <li><a href="https://github.com/Arem-ee" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new window)">GitHub</a></li>
                 <li><a href="https://www.linkedin.com/in/toromadeabdulrahman" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new window)">LinkedIn</a></li>
@@ -525,10 +612,17 @@ function mountProject(slug, { animateIntro = false } = {}) {
         </div>
       </section>
     `;
+    console.log('[mountProject] Full innerHTML set, length:', root.innerHTML.length);
   }
 
-  // Initialize displacement transition WebGL
-  initDisplacementTransition();
+  // Initialize displacement transition WebGL (with fallback)
+  if (!prefersReducedMotion) {
+    try {
+      initDisplacementTransition();
+    } catch (e) {
+      console.warn("Displacement transition failed, falling back to circle gates:", e);
+    }
+  }
 
   // Set document.title
   document.title = `${project.title} — ${SITE.brand.name}`;
@@ -617,29 +711,8 @@ function mountProject(slug, { animateIntro = false } = {}) {
                 swapTo(prevProject.slug);
               }
             }
-          });
-                backBorder.style.height = `${R * 2}px`;
-                backBorder.style.opacity = Math.max(0, 1 - factor * 2.5);
-              }
-              if (backLabel) {
-                backLabel.style.opacity = Math.max(0, 1 - factor * 3);
-              }
-
-              if (openness >= 0.99 && backArmed) {
-                swapTo(prevProject.slug);
-              }
-            }
-          });
-
-        }
-
-        root.onclick = (e) => {
-          const backLink = e.target.closest(".portal-focus-link--back");
-          if (backLink) {
-            e.preventDefault();
-            swapTo(prevProject.slug);
+});
           }
-        };
 
         // PROBLEM 2.4: Forward gate ScrollTrigger (displacement reveal)
         const portalSection = document.getElementById("portal");
@@ -674,16 +747,20 @@ function mountProject(slug, { animateIntro = false } = {}) {
           });
         }
 
+        // (c) gate click handler — outside gsap.context so it survives ctx.revert()
         root.onclick = (e) => {
+          const backLink = e.target.closest(".portal-focus-link--back");
           const fwdLink = e.target.closest(".portal-focus-link:not(.portal-focus-link--back)");
-          if (fwdLink) {
+
+          if (backLink) {
+            e.preventDefault();
+            swapTo(prevProject.slug);
+          } else if (fwdLink) {
             e.preventDefault();
             swapTo(nextProject.slug);
           }
         };
       } else if (prefersReducedMotion) {
-  if (swappingTimeout) clearTimeout(swappingTimeout);
-  swappingTimeout = setTimeout(() => { swapping = false; }, 100);
         const prevLink = document.getElementById("portal-reduced-prev");
         if (prevLink) {
           prevLink.addEventListener("click", (e) => {
@@ -745,47 +822,17 @@ function mountProject(slug, { animateIntro = false } = {}) {
   } catch (e) {
     console.error("mountProject error:", e);
     swapping = false;
-  }
-}
-
-/**
- * Initial Page Load & History Orchestrator
- */
-function init() {
-  if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-  }
-
-  const SITE = window.SITE;
-  if (!SITE || !SITE.projects || SITE.projects.length === 0) {
-    window.location.href = "404.html";
-    return;
-  }
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const slugFromUrl = urlParams.get("p") || urlParams.get("slug");
-
-  if (!slugFromUrl) {
-    window.location.href = "404.html";
-    return;
-  }
-
-  mountProject(slugFromUrl, { animateIntro: true });
-
-  window.addEventListener("popstate", () => {
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get("p") || params.get("slug");
-    if (slug) {
-      mountProject(slug, { animateIntro: false });
+    if (root && root.innerHTML.length === 0) {
+      root.innerHTML = '<div style="padding:48px;text-align:center;font-family:sans-serif;"><h2>Something went wrong loading this project.</h2><p><a href="index.html#work">← Back to all projects</a></p></div>';
     }
-  });
+  }
+  console.log('[mountProject] Completed for slug:', slug);
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", init);
-} else {
-  init();
-}
+(function init() {
+  var slug = new URLSearchParams(window.location.search).get("p") || "project-one";
+  mountProject(slug, { animateIntro: true });
+})();
 
 /**
  * TEST HELPERS

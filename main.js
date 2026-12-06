@@ -7,8 +7,6 @@
  * ==========================================================================
  */
 
-const LINK_SCALE = 0.5;
-
 /**
  * Global Site Content from content.js (window.SITE)
  */
@@ -202,13 +200,183 @@ function hideSplash() {
 function initLandingApp(prefersReducedMotion) {
   populateSiteContent();
   setupScrollProgress();
+  setupClock();
+  setupHero3D(prefersReducedMotion);
   setupHeroInteractions(prefersReducedMotion);
   setupProjectEntrance(prefersReducedMotion);
-  setupChainsLifecycle(prefersReducedMotion);
   setupStatementEntrance(prefersReducedMotion);
+  setupChatStory(prefersReducedMotion);
   initContactForm(prefersReducedMotion);
   setupSmoothScroll();
   setupProjectTransitions(prefersReducedMotion);
+}
+
+/**
+ * Live local-time readout in the hero HUD
+ */
+function setupClock() {
+  const clocks = document.querySelectorAll("[data-clock]");
+  if (!clocks.length) return;
+
+  function tick() {
+    const now = new Date();
+    const parts = [now.getHours(), now.getMinutes(), now.getSeconds()]
+      .map((n) => String(n).padStart(2, "0"))
+      .join(":");
+    clocks.forEach((el) => { el.textContent = parts; });
+  }
+
+  tick();
+  setInterval(tick, 1000);
+}
+
+/**
+ * 3D hero: pointer-driven tilt on the title stage + parallax on the disc
+ */
+function setupHero3D(prefersReducedMotion) {
+  const hero = document.querySelector(".hero");
+  const stage = document.querySelector(".hero__title-stage");
+  const stack = document.querySelector(".hero__stack");
+  if (!hero || !stage || prefersReducedMotion) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  let targetX = 6;
+  let targetY = -10;
+  let currentX = targetX;
+  let currentY = targetY;
+
+  hero.addEventListener("mousemove", (e) => {
+    const rect = hero.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    targetY = nx * 20;
+    targetX = 6 - ny * 16;
+  }, { passive: true });
+
+  (function animateStage() {
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    stage.style.setProperty("--tilt-x", `${currentX.toFixed(2)}deg`);
+    stage.style.setProperty("--tilt-y", `${currentY.toFixed(2)}deg`);
+    if (stack) {
+      stack.style.setProperty("--tilt-x", `${(currentX * 0.55).toFixed(2)}deg`);
+      stack.style.setProperty("--tilt-y", `${(-currentY * 0.9).toFixed(2)}deg`);
+    }
+    requestAnimationFrame(animateStage);
+  })();
+}
+
+/**
+ * Chat story: types, sends and reveals the client conversation on a loop,
+ * scrolling a small viewport so only the current action is on screen.
+ */
+function setupChatStory(prefersReducedMotion) {
+  const app = document.querySelector(".chat-app");
+  const body = app && app.querySelector(".chat-app__body");
+  const composer = app && app.querySelector("[data-composer]");
+  const sendBtn = app && app.querySelector("[data-send]");
+  const typing = app && app.querySelector(".chat-typing");
+  if (!app || !body) return;
+
+  if (prefersReducedMotion || typeof gsap === "undefined") {
+    // Static fallback: show the whole thread, no viewport clipping.
+    return;
+  }
+
+  const items = Array.from(body.children).filter(
+    (el) => el.classList.contains("chat-msg") || el.classList.contains("chat-day")
+  );
+  if (!items.length) return;
+
+  body.classList.add("is-playing");
+
+  function scrollToEl(el, dur = 0.4) {
+    const top = el.offsetTop + el.offsetHeight + 24 - body.clientHeight;
+    gsap.to(body, { scrollTop: Math.max(0, top), duration: dur, ease: "power2.out" });
+  }
+
+  function resetChat() {
+    gsap.set(items, { opacity: 0, y: 14 });
+    body.scrollTop = 0;
+    if (composer) composer.textContent = "Message";
+    if (typing) {
+      typing.style.display = "none";
+      gsap.set(typing, { opacity: 0 });
+    }
+  }
+
+  resetChat();
+
+  const master = gsap.timeline({ repeat: -1, repeatDelay: 2.4, paused: true });
+
+  items.forEach((item) => {
+    if (item.classList.contains("chat-day")) {
+      master.to(item, { opacity: 1, y: 0, duration: 0.35 });
+      master.call(() => scrollToEl(item));
+      master.to({}, { duration: 0.45 });
+      return;
+    }
+
+    const isOut = item.classList.contains("chat-msg--out");
+
+    if (isOut && composer) {
+      const text = (item.querySelector("p") && item.querySelector("p").textContent) || "";
+      master.call(() => {
+        composer.textContent = "";
+        composer.classList.add("is-typing");
+      });
+      Array.from(text).forEach((ch) => {
+        master.call(() => { composer.textContent += ch; });
+        master.to({}, { duration: 0.022 });
+      });
+      master.call(() => composer.classList.remove("is-typing"));
+      master.to({}, { duration: 0.4 });
+      master.call(() => {
+        composer.textContent = "Message";
+        if (sendBtn) {
+          gsap.fromTo(sendBtn, { scale: 1 }, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1 });
+        }
+      });
+      master.to(item, { opacity: 1, y: 0, duration: 0.35 });
+      master.call(() => scrollToEl(item));
+    } else {
+      master.call(() => {
+        if (!typing) return;
+        item.parentNode.insertBefore(typing, item);
+        typing.style.display = "flex";
+        gsap.fromTo(typing, { opacity: 0 }, { opacity: 1, duration: 0.2 });
+        scrollToEl(typing, 0.3);
+      });
+      master.to({}, { duration: 1.25 });
+      master.call(() => {
+        if (typing) gsap.to(typing, { opacity: 0, duration: 0.15 });
+      });
+      master.to(item, { opacity: 1, y: 0, duration: 0.4 });
+      master.call(() => scrollToEl(item));
+    }
+
+    master.to({}, { duration: 0.55 });
+  });
+
+  master.to({}, { duration: 1.6 });
+
+  // debug hook
+  window.__chatStory = master;
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) master.play();
+          else if (entry.intersectionRatio === 0) master.pause();
+        });
+      },
+      { threshold: [0, 0.25] }
+    );
+    io.observe(app);
+  } else {
+    master.play();
+  }
 }
 
 /**
@@ -224,7 +392,6 @@ function populateSiteContent() {
   const logo = document.querySelector(".nav__logo-text");
   if (logo && brand.name) {
     logo.textContent = brand.name;
-    document.title = brand.name;
   }
 
   const footerLogo = document.querySelector(".footer-logo-text");
@@ -269,9 +436,13 @@ function populateSiteContent() {
     const descEl = row.querySelector(".project-info__desc");
     const linkEl = row.querySelector(".project-info__link");
     const imgEl = row.querySelector(".project-card__img");
+    const metaIndex = row.querySelector(".project-info__index");
+    const metaStack = row.querySelector(".project-info__stack");
 
     if (titleEl) titleEl.textContent = pData.title;
-    if (descEl) descEl.textContent = pData.summary;
+    if (descEl) descEl.textContent = pData.cardSummary || pData.summary;
+    if (metaIndex) metaIndex.textContent = String(idx + 1).padStart(2, "0");
+    if (metaStack) metaStack.textContent = [pData.year, pData.tools].filter(Boolean).join(" \u00B7 ");
     if (linkEl) {
       linkEl.href = `project.html?p=${pData.slug}`;
       linkEl.innerHTML = `View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span>`;
@@ -353,13 +524,14 @@ function setupHeroInteractions(prefersReducedMotion) {
   const subRight = document.getElementById("hero-subtext-right");
   const heroSection = document.querySelector(".hero");
 
-  if (!heroWrapper || !heroFigure || !heroShadow) return;
+  if (!heroWrapper || !heroFigure || !heroShadow) {
+    // Character retired in favour of the 3D glyph stack: keep the typographic intro alive.
+  }
+  const hasCharacter = Boolean(heroWrapper && heroFigure && heroShadow);
 
   if (prefersReducedMotion || typeof gsap === "undefined") {
     gsap.set([heroWrapper, heroShadow, titleLeft, titleRight, subLeft, subRight].filter(Boolean), {
-      opacity: 1,
-      y: 0,
-      scale: 1
+      opacity: 1
     });
     return;
   }
@@ -367,39 +539,47 @@ function setupHeroInteractions(prefersReducedMotion) {
   // Hero entrance reveal
   const introTl = gsap.timeline({ defaults: { ease: "power2.out" } });
 
-  introTl
-    .fromTo(
+  if (hasCharacter) {
+    introTl.fromTo(
       heroShadow,
       { opacity: 0, scale: 0.8 },
       { opacity: 1, scale: 1, duration: 1.2 }
-    )
-    .fromTo(
-      [titleLeft, titleRight].filter(Boolean),
-      { opacity: 0, y: 32 },
-      { opacity: 1, y: 0, duration: 0.9, stagger: 0.15 },
-      "-=0.9"
-    )
-    .fromTo(
+    );
+  }
+
+  introTl.fromTo(
+    [titleLeft, titleRight].filter(Boolean),
+    { opacity: 0, y: 32 },
+    { opacity: 1, y: 0, duration: 0.9, stagger: 0.15 },
+    hasCharacter ? "-=0.9" : 0
+  );
+
+  if (hasCharacter) {
+    introTl.fromTo(
       heroFigure,
       { opacity: 0, y: 40 },
       { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" },
       "-=0.8"
-    )
-    .fromTo(
-      [subLeft, subRight],
-      { opacity: 0, y: 16 },
-      { opacity: 0.8, y: 0, duration: 0.7, stagger: 0.1 },
-      "-=0.5"
     );
+  }
+
+  introTl.fromTo(
+    [subLeft, subRight],
+    { opacity: 0, y: 16 },
+    { opacity: 0.8, y: 0, duration: 0.7, stagger: 0.1 },
+    "-=0.5"
+  );
 
   // Tactile floating loops for character and cat
-  gsap.to(characterImg, {
-    y: -8,
-    duration: 3.2,
-    ease: "sine.inOut",
-    yoyo: true,
-    repeat: -1
-  });
+  if (hasCharacter && characterImg) {
+    gsap.to(characterImg, {
+      y: -8,
+      duration: 3.2,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+  }
 
   if (catImg) {
     gsap.to(catImg, {
@@ -413,14 +593,16 @@ function setupHeroInteractions(prefersReducedMotion) {
     });
   }
 
-  gsap.to(heroShadow, {
-    scaleX: 0.94,
-    opacity: 0.22,
-    duration: 3.2,
-    ease: "sine.inOut",
-    yoyo: true,
-    repeat: -1
-  });
+  if (hasCharacter) {
+    gsap.to(heroShadow, {
+      scaleX: 0.94,
+      opacity: 0.22,
+      duration: 3.2,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1
+    });
+  }
 
   // Desktop subtle mouse parallax
   if (heroSection && window.innerWidth >= 900) {
@@ -429,12 +611,14 @@ function setupHeroInteractions(prefersReducedMotion) {
       const xPercent = (e.clientX - rect.left) / rect.width - 0.5;
       const yPercent = (e.clientY - rect.top) / rect.height - 0.5;
 
-      gsap.to(heroWrapper, {
-        x: xPercent * 14,
-        y: yPercent * 10,
-        duration: 0.8,
-        ease: "power1.out"
-      });
+      if (heroWrapper) {
+        gsap.to(heroWrapper, {
+          x: xPercent * 14,
+          y: yPercent * 10,
+          duration: 0.8,
+          ease: "power1.out"
+        });
+      }
 
       gsap.to([titleLeft, titleRight].filter(Boolean), {
         x: xPercent * -6,
@@ -527,7 +711,7 @@ function buildChains() {
     // Clean up old chains and collars before rebuilding
     activeChainScrollTriggers.forEach((st) => st.kill());
     activeChainScrollTriggers = [];
-    wrapper.querySelectorAll(".chain, .chain-collar").forEach((el) => el.remove());
+    wrapper.querySelectorAll(".rope, .rope-knot").forEach((el) => el.remove());
     window.__chainData = [];
 
     const rows = Array.from(wrapper.querySelectorAll(".project-row"));
@@ -548,16 +732,18 @@ function buildChains() {
 
     // Set card tilts on mobile or clear on desktop
     if (isMobile) {
-      // Card 1: not tilted
-      gsap.set(cards[0], { rotation: 0, clearProps: "transformOrigin" });
-      // Card 2: +TILT, origin "28px 0px"
-      gsap.set(cards[1], { rotation: TILT, transformOrigin: "28px 0px" });
-      // Card 3: -TILT, origin (width - 28) + "px 0px"
-      gsap.set(cards[2], { rotation: -TILT, transformOrigin: `${baseCards[2].width - 28}px 0px` });
-      // Card 4: +TILT, origin "28px 0px"
-      gsap.set(cards[3], { rotation: TILT, transformOrigin: "28px 0px" });
-      // Card 5: -TILT, origin (width - 28) + "px 0px"
-      gsap.set(cards[4], { rotation: -TILT, transformOrigin: `${baseCards[4].width - 28}px 0px` });
+      cards.forEach((card, idx) => {
+        if (idx === 0) {
+          // Card 1: not tilted
+          gsap.set(card, { rotation: 0, clearProps: "transformOrigin" });
+        } else if (idx % 2 === 1) {
+          // Odd cards tilt right from their left edge
+          gsap.set(card, { rotation: TILT, transformOrigin: "28px 0px" });
+        } else {
+          // Even cards tilt left from their right edge
+          gsap.set(card, { rotation: -TILT, transformOrigin: `${baseCards[idx].width - 28}px 0px` });
+        }
+      });
     }
 
     // Helper to calculate exact rotated world coordinates of any local point on a mobile card
@@ -567,22 +753,14 @@ function buildChains() {
       let pivotX = 0;
       let pivotY = 0;
 
-      if (cardIdx === 1) { // Card 2
-        angleDeg = TILT;
-        pivotX = 28;
-        pivotY = 0;
-      } else if (cardIdx === 2) { // Card 3
-        angleDeg = -TILT;
-        pivotX = base.width - 28;
-        pivotY = 0;
-      } else if (cardIdx === 3) { // Card 4
-        angleDeg = TILT;
-        pivotX = 28;
-        pivotY = 0;
-      } else if (cardIdx === 4) { // Card 5
-        angleDeg = -TILT;
-        pivotX = base.width - 28;
-        pivotY = 0;
+      if (cardIdx > 0) {
+        if (cardIdx % 2 === 1) {
+          angleDeg = TILT;
+          pivotX = 28;
+        } else {
+          angleDeg = -TILT;
+          pivotX = base.width - 28;
+        }
       }
 
       const rad = (angleDeg * Math.PI) / 180;
@@ -598,9 +776,16 @@ function buildChains() {
     }
 
     const svgNS = "http://www.w3.org/2000/svg";
+    const svgEl = (tag, attrs) => {
+      const el = document.createElementNS(svgNS, tag);
+      if (attrs) {
+        Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      }
+      return el;
+    };
 
-    // Build exactly four chains connecting neighbouring pairs
-    for (let i = 1; i <= 4; i++) {
+    // Build one rope per pair of neighbouring projects
+    for (let i = 1; i <= rows.length - 1; i++) {
       const upperIdx = i - 1;
       const lowerIdx = i;
 
@@ -610,35 +795,16 @@ function buildChains() {
       let lowerCollarAngle = 0;
 
       if (isMobile) {
-        // MOBILE HANGING GEOMETRY
+        // MOBILE HANGING GEOMETRY (generic for any number of cards)
         const upperBase = baseCards[upperIdx];
         const lowerBase = baseCards[lowerIdx];
+        const onLeft = i % 2 === 1;
+        const tiltOf = (cardIdx) => (cardIdx === 0 ? 0 : (cardIdx % 2 === 1 ? TILT : -TILT));
 
-        if (i === 1) {
-          // Chain 1: Card 1 (bottom-left) -> Card 2 (top-left)
-          S = getMobileCardPoint(0, 28, upperBase.height);
-          E = getMobileCardPoint(1, 28, 0);
-          upperCollarAngle = 0;
-          lowerCollarAngle = TILT;
-        } else if (i === 2) {
-          // Chain 2: Card 2 (bottom-right) -> Card 3 (top-right)
-          S = getMobileCardPoint(1, upperBase.width - 28, upperBase.height);
-          E = getMobileCardPoint(2, lowerBase.width - 28, 0);
-          upperCollarAngle = TILT;
-          lowerCollarAngle = -TILT;
-        } else if (i === 3) {
-          // Chain 3: Card 3 (bottom-left) -> Card 4 (top-left)
-          S = getMobileCardPoint(2, 28, upperBase.height);
-          E = getMobileCardPoint(3, 28, 0);
-          upperCollarAngle = -TILT;
-          lowerCollarAngle = TILT;
-        } else if (i === 4) {
-          // Chain 4: Card 4 (bottom-right) -> Card 5 (top-right)
-          S = getMobileCardPoint(3, upperBase.width - 28, upperBase.height);
-          E = getMobileCardPoint(4, lowerBase.width - 28, 0);
-          upperCollarAngle = TILT;
-          lowerCollarAngle = -TILT;
-        }
+        S = getMobileCardPoint(upperIdx, onLeft ? 28 : upperBase.width - 28, upperBase.height);
+        E = getMobileCardPoint(lowerIdx, onLeft ? 28 : lowerBase.width - 28, 0);
+        upperCollarAngle = tiltOf(upperIdx);
+        lowerCollarAngle = tiltOf(lowerIdx);
       } else {
         // DESKTOP GEOMETRY
         const upper = baseCards[upperIdx];
@@ -685,7 +851,7 @@ function buildChains() {
 
       // Chain Div
       const chainDiv = document.createElement("div");
-      chainDiv.className = "chain";
+      chainDiv.className = "rope";
       chainDiv.style.position = "absolute";
       chainDiv.style.left = `${P0.x - 20}px`;
       chainDiv.style.top = `${P0.y}px`;
@@ -698,7 +864,7 @@ function buildChains() {
       chainDiv.style.zIndex = "3";
 
       const swayWrapper = document.createElement("div");
-      swayWrapper.className = "chain__sway";
+      swayWrapper.className = "rope__sway";
       swayWrapper.style.transformOrigin = "20px 0";
       swayWrapper.style.overflow = "visible";
 
@@ -709,32 +875,105 @@ function buildChains() {
       chainSvg.style.overflow = "visible";
       chainSvg.style.display = "block";
 
-      const linkElements = [];
-      for (let j = 0; j < n; j++) {
-        const useEl = document.createElementNS(svgNS, "use");
-        const symbolId = (j % 2 === 0) ? "#link-narrow" : "#link-wide";
-        useEl.setAttribute("href", symbolId);
-        useEl.setAttribute("transform", `translate(20 ${j * pitch}) scale(${LINK_SCALE})`);
-        chainSvg.appendChild(useEl);
-        linkElements.push({ el: useEl, baseTranslateY: j * pitch });
-      }
+      // Rope: braided helix grooves under cylindrical shading, revealed top-to-bottom
+      const clipId = `rope-clip-${i}`;
+      const patternId = `rope-pattern-${i}`;
+      const shadeId = `rope-shade-${i}`;
+      const defs = svgEl("defs");
+
+      const clipPath = svgEl("clipPath", { id: clipId });
+      const clipRect = svgEl("rect", {
+        x: "0",
+        y: "0",
+        width: "40",
+        height: prefersReducedMotion ? Lp : 0
+      });
+      clipPath.appendChild(clipRect);
+      defs.appendChild(clipPath);
+
+      // Grooves repeat with period = pattern width, so every diagonal wraps
+      // seamlessly across tiles (a helix on the rope's circumference).
+      const pattern = svgEl("pattern", {
+        id: patternId,
+        width: "12",
+        height: "10",
+        patternUnits: "userSpaceOnUse"
+      });
+      pattern.appendChild(svgEl("rect", { width: "12", height: "10", fill: "#26231f" }));
+      pattern.appendChild(svgEl("path", {
+        d: "M-6 10 L6 0 M0 10 L12 0 M6 10 L18 0",
+        fill: "none",
+        stroke: "#0e0d0c",
+        "stroke-width": "3.6"
+      }));
+      pattern.appendChild(svgEl("path", {
+        d: "M-3 10 L9 0 M3 10 L15 0 M9 10 L21 0",
+        fill: "none",
+        stroke: "#6a6357",
+        "stroke-width": "2"
+      }));
+      defs.appendChild(pattern);
+
+      // Cylindrical shading: dark edges, a highlight just left of centre.
+      const shade = svgEl("linearGradient", {
+        id: shadeId,
+        gradientUnits: "userSpaceOnUse",
+        x1: "12",
+        y1: "0",
+        x2: "28",
+        y2: "0"
+      });
+      [
+        ["0", "#000", "0.92"],
+        ["0.22", "#000", "0.35"],
+        ["0.38", "#fff", "0.26"],
+        ["0.52", "#fff", "0"],
+        ["0.78", "#000", "0.45"],
+        ["1", "#000", "0.92"]
+      ].forEach(([offset, color, opacity]) => {
+        shade.appendChild(svgEl("stop", { offset, "stop-color": color, "stop-opacity": opacity }));
+      });
+      defs.appendChild(shade);
+
+      chainSvg.appendChild(defs);
+
+      const ropeGroup = svgEl("g", { "clip-path": `url(#${clipId})` });
+      const ropePath = `M 20 0 C 23.5 ${Lp * 0.35}, 23.5 ${Lp * 0.65}, 20 ${Lp}`;
+      ropeGroup.appendChild(svgEl("path", {
+        d: ropePath,
+        fill: "none",
+        stroke: `url(#${patternId})`,
+        "stroke-width": "14",
+        "stroke-linecap": "round"
+      }));
+      ropeGroup.appendChild(svgEl("path", {
+        d: ropePath,
+        fill: "none",
+        stroke: `url(#${shadeId})`,
+        "stroke-width": "14",
+        "stroke-linecap": "round"
+      }));
+
+      chainSvg.appendChild(ropeGroup);
 
       swayWrapper.appendChild(chainSvg);
       chainDiv.appendChild(swayWrapper);
       wrapper.appendChild(chainDiv);
 
-      // Two Collars per chain
+      // Two rope knots per rope
+      const knotSvg = '<svg width="18" height="14" viewBox="0 0 18 14"><ellipse cx="9" cy="7" rx="6.5" ry="5" fill="none" stroke="#111110" stroke-width="3"/><path d="M3.5 8.5 Q9 2 14.5 8.5" fill="none" stroke="#FF4D1C" stroke-width="2" stroke-linecap="round"/></svg>';
+
       const collarS = document.createElement("div");
-      collarS.className = "chain-collar";
+      collarS.className = "rope-knot";
       collarS.style.left = `${S.x - 9}px`;
-      collarS.style.top = `${S.y - 6}px`;
-      collarS.innerHTML = '<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0.75" y="0.75" width="16.5" height="10.5" rx="4" fill="url(#metal)" stroke="#2a2a2a" stroke-width="1.5"/><rect x="3" y="2" width="12" height="2.2" rx="1.1" fill="#fff" opacity=".4"/><circle cx="9" cy="6.8" r="1.4" fill="#2a2a2a"/></svg>';
+      collarS.style.top = `${S.y - 7}px`;
+      collarS.innerHTML = knotSvg;
 
       const collarE = document.createElement("div");
-      collarE.className = "chain-collar";
+      collarE.className = "rope-knot";
       collarE.style.left = `${E.x - 9}px`;
-      collarE.style.top = `${E.y - 6}px`;
-      collarE.innerHTML = '<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0.75" y="0.75" width="16.5" height="10.5" rx="4" fill="url(#metal)" stroke="#2a2a2a" stroke-width="1.5"/><rect x="3" y="2" width="12" height="2.2" rx="1.1" fill="#fff" opacity=".4"/><circle cx="9" cy="6.8" r="1.4" fill="#2a2a2a"/></svg>';
+      collarE.style.top = `${E.y - 7}px`;
+      collarE.innerHTML = knotSvg;
 
       gsap.set(collarS, { rotation: upperCollarAngle, transformOrigin: "50% 50%" });
       gsap.set(collarE, { rotation: lowerCollarAngle, transformOrigin: "50% 50%" });
@@ -745,22 +984,17 @@ function buildChains() {
       // Animations
       if (prefersReducedMotion || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
         gsap.set([collarS, collarE], { opacity: 1 });
-        linkElements.forEach((l) => gsap.set(l.el, { opacity: 1 }));
+        gsap.set(clipRect, { attr: { height: Lp } });
       } else {
         // (1) Build timeline
         gsap.set([collarS, collarE], { opacity: 0 });
-        linkElements.forEach((l) => {
-          gsap.set(l.el, {
-            opacity: 0,
-            attr: { transform: `translate(20 ${l.baseTranslateY - 12}) scale(${LINK_SCALE})` }
-          });
-        });
+        gsap.set(clipRect, { attr: { height: 0 } });
 
         let hasTugged = false;
         function executeTug() {
           if (hasTugged) return;
           hasTugged = true;
-          // chain__sway drops 2px and bounces back in 0.4s
+          // rope__sway drops 2px and bounces back in 0.4s
           gsap.timeline()
             .to(swayWrapper, { y: 2, duration: 0.15, ease: "power1.in" })
             .to(swayWrapper, { y: 0, duration: 0.25, ease: "bounce.out" });
@@ -788,24 +1022,13 @@ function buildChains() {
 
         activeChainScrollTriggers.push(buildTl.scrollTrigger);
 
-        // Collars fade in over 0.2s at the start
+        // Knots fade in over 0.2s at the start
         buildTl.to([collarS, collarE], { opacity: 1, duration: 0.2 }, 0);
 
-        // Links build from top to bottom
-        linkElements.forEach((item, idx) => {
-          buildTl.to(
-            item.el,
-            {
-              opacity: 1,
-              attr: { transform: `translate(20 ${item.baseTranslateY}) scale(${LINK_SCALE})` },
-              duration: 0.35,
-              ease: "power2.out"
-            },
-            idx * (0.6 / n)
-          );
-        });
+        // Rope draws in from top to bottom
+        buildTl.to(clipRect, { attr: { height: Lp }, duration: 1, ease: "none" }, 0.1);
 
-        // (3) Sway loop: chain__sway rotates between -0.8 and 0.8 degrees forever
+        // (3) Sway loop: rope__sway rotates between -0.8 and 0.8 degrees forever
         gsap.fromTo(
           swayWrapper,
           { rotation: -0.8 },

@@ -160,6 +160,10 @@ function buildFooter(container) {
     section.className = "contact-section";
     section.id = "contact";
     section.innerHTML = `
+      <div class="contact-heading">
+        <h2 class="contact-title">Let's build <em>something.</em></h2>
+        <p class="contact-sub">Tell me what you're working on and I'll get back to you.</p>
+      </div>
       <div class="contact-inner">
         <div class="paper-stack" id="paper-stack">
       <!-- paper--back: empty sheet shifted and rotated -->
@@ -259,18 +263,23 @@ function buildFooter(container) {
     .join("");
 
   footerEl.innerHTML = `
+    <div class="footer-cta">
+      <span class="footer-cta__label">[ Ready when you are ]</span>
+      <a class="footer-cta__link" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    </div>
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="footer-logo"><img src="${base}assets/logo.svg" alt="" class="footer-logo-mark" width="24" height="24"><span class="footer-logo-text">${brandName}</span></span>
         <p class="footer-sentence">${footerDesc}</p>
+        <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work</p>
       </div>
       <div class="footer-links">
         <div class="footer-nav-col">
-          <h4 class="footer-nav-title">Pages</h4>
+          <h3 class="footer-nav-title">Pages</h3>
           <ul class="footer-link-list" id="footer-pages-list">${pagesHtml}</ul>
         </div>
         <div class="footer-nav-col">
-          <h4 class="footer-nav-title">Social</h4>
+          <h3 class="footer-nav-title">Social</h3>
           <ul class="footer-link-list" id="footer-social-list">${socialHtml}</ul>
         </div>
       </div>

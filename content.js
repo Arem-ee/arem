@@ -8,34 +8,34 @@
 window.SITE = {
   brand: {
     name: "Arem",
-    description: "Fullstack developer and AI engineer based in Nigeria. I build products end to end, from architecture to shipped code."
+    description: "Fullstack developer and AI engineer working remotely. I build products end to end, from architecture to shipped code."
   },
 
   navigation: [
     { label: "Work", href: "index.html#work" },
+    { label: "About", href: "index.html#statement" },
     { label: "Design", href: "/design.html" },
-    { label: "Writing", href: "/writing.html" },
     { label: "Contact", href: "index.html#contact" }
   ],
 
   hero: {
     headlineLeft: "AREM",
     headlineRight: "",
-    subtextLeft: "Hey there, I'm Toromade Abdulrahman. A student at the University of Ilorin, Nigeria. My vision is to solve real-world challenges through enterprise and technology, but currently I'm open to freelance work.",
-    subtextRight: "Based in Nigeria, studying electrical engineering at the University of Ilorin."
+    subtextLeft: "I'm Arem, a fullstack developer and AI engineer. I build products end to end, from architecture to shipped code.",
+    subtextRight: "Working remotely. Open to freelance and full-time roles."
   },
 
   remainingBody: {
     statement: "I build things that ship, and keep working after they do.",
-    paragraph: "I'm Toromade, a fullstack developer and electrical engineering student based in Nigeria. I work across the entire product lifecycle: from architecture and design to deployment and iteration, because I believe the best builders are the ones who stay around after the launch. Propeida, my exam-prep platform, served 250+ active users in its first week. I've shipped Web3 hackathon projects, e-commerce storefronts, and full marketing sites; each one taught me something about what actually matters in a build: clarity over cleverness, speed over perfection, and the discipline to keep maintaining long after the excitement fades. I'm studying engineering by day and shipping projects by night. If you need someone who treats your product like their own, from the first commit to the hundredth fix, I'm open to the right collaboration."
+    paragraph: "I'm Toromade, a fullstack developer and AI engineer working remotely. I work across the entire product lifecycle: architecture, interface, deployment, and iteration, because the best builders stay around after launch. Propeida, my exam-prep platform, served 250+ active users in its first week. I've shipped Web3 hackathon projects, e-commerce storefronts, and full marketing sites, and the same principles hold across all of them: clarity over cleverness, speed over perfection, and the discipline to keep maintaining long after the excitement fades. If you need someone who treats your product like their own, from the first commit to the hundredth fix, I'm open to the right collaboration."
   },
 
   footer: {
-    description: "Based in Nigeria, open to the right project. The form above is the fastest way to reach me.",
+    description: "Working remotely, open to the right project. The form above is the fastest way to reach me.",
     pages: [
       { label: "Work", href: "index.html#work" },
+      { label: "About", href: "index.html#statement" },
       { label: "Design", href: "/design.html" },
-      { label: "Writing", href: "/writing.html" },
       { label: "Contact", href: "index.html#contact" }
     ],
     social: [
@@ -63,6 +63,7 @@ window.SITE = {
       slug: "project-one",
       title: "Propeida",
       summary: "General entrance exam prep platform, rebranded from PrepIQ. Practice questions, per-exam leaderboards, referral tracking, and admin question management.",
+      cardSummary: "Exam-prep platform with practice questions, leaderboards, referral tracking, and no-code admin publishing.",
       role: "Sole builder & founder: product, architecture, and engineering",
       year: "2025",
       tools: "Next.js, Supabase, Paystack, Tailwind CSS",
@@ -74,12 +75,12 @@ window.SITE = {
       ],
       world: "sage",
       accent: "#2F6BFF",
-      image: "assets/propeida-card.png",
-      overviewImage: "assets/propeida-overview.png",
-      processImage1: "assets/propeida-process-1.png",
-      processImage2: "assets/propeida-process-2.png",
-      resultImage: "assets/propeida-result.png",
-      alt: "Propeida exam-prep platform overview",
+      image: "assets/propeida-live-hero.jpg",
+      overviewImage: "assets/propeida-live-learn.jpg",
+      processImage1: "assets/propeida-live-practice.jpg",
+      processImage2: "assets/propeida-live-exams.jpg",
+      resultImage: "assets/propeida-live-blog.jpg",
+      alt: "Propeida exam-prep platform live site",
       problem: [
         "Students preparing for university entrance exams had no structured way to practice and measure themselves against other candidates. PrepIQ started as a practice question bank; the move to Propeida added the competitive and administrative layers that make the platform useful to institutions.",
         "The product needed practice questions with explanations, per-exam leaderboards, an admin surface for publishing questions without code, and referral tracking so growth is measurable."
@@ -88,13 +89,14 @@ window.SITE = {
         "Next.js frontend with Supabase for auth and storage, Paystack for payments, and Tailwind for styling. Student and admin dashboards sit over one shared data model: exams, questions, attempts, and leaderboard scores.",
         "Leaderboard scores are computed from recorded attempts, with one representative attempt per exam window per student, and the rules are explicit in the UI. Supabase replaced a custom API to keep a solo build's moving parts minimal."
       ],
-      result: "Launched for UNILORIN Post-UTME: 250+ active users in launch week, 87% session retention through exam date, 1,200+ practice attempts in the first 3 weeks, and admin question publishing cut from hours to minutes."
+      result: "Live at propeida.online. Launched for UNILORIN Post-UTME: 250+ active users in launch week, 87% session retention through exam date, 1,200+ practice attempts in the first 3 weeks, and admin question publishing cut from hours to minutes."
     },
     {
       id: 2,
       slug: "project-two",
       title: "Redact",
       summary: "Non-custodial stablecoin privacy app built on Monad for a hackathon. ZK privacy layer for private balance management, client-side duress mode.",
+      cardSummary: "Non-custodial stablecoin privacy app on Monad: ZK balances and client-side duress mode.",
       role: "Solo hackathon build: contract, frontend, and submission",
       year: "2026",
       tools: "TypeScript, Solidity, ZK, Monad",
@@ -126,6 +128,7 @@ window.SITE = {
       slug: "project-three",
       title: "StyleArem",
       summary: "Men's fashion e-commerce landing page. Full storefront layout with collections, a working bag, and social proof built in.",
+      cardSummary: "Men's fashion storefront with lifestyle collections, quick view, and a working bag drawer.",
       role: "Designed & built end to end",
       year: "2026",
       tools: "React, Vite, Tailwind CSS",
@@ -158,6 +161,7 @@ window.SITE = {
       slug: "project-four",
       title: "Oralcare",
       summary: "A dental clinic site. Booking flow, a team directory, a four-step process explainer, and patient testimonials, built as a full marketing site rather than a single landing page.",
+      cardSummary: "Dental clinic marketing site: booking flow, team directory, process explainer, and testimonials.",
       role: "Designed & built end to end",
       year: "2026",
       tools: "React, Vite, Tailwind CSS",
@@ -190,6 +194,7 @@ window.SITE = {
       slug: "project-five",
       title: "Buzz Kitchen",
       summary: "Conversion-focused mobile landing page designed and prototyped in Figma: clear hierarchy, persuasive flow, clickable end to end.",
+      cardSummary: "Conversion-focused mobile landing page, designed and prototyped end to end in Figma.",
       role: "Solo design exercise: mobile-first canvas, interactive prototype",
       year: "2026",
       tools: "Figma, Prototyping",
@@ -215,6 +220,38 @@ window.SITE = {
         "Each section carries one message and one action; anything that did not serve the conversion goal was cut. Auto-layout and variants keep the file ready for developer handoff."
       ],
       result: "A 14-screen clickable prototype covering hero → value → social proof → CTA → form → success, an 8-component design system with prototyped validation states, and a flow settled end to end in Figma."
+    },
+    {
+      id: 6,
+      slug: "project-six",
+      title: "Aurore",
+      summary: "Luxury cosmetics brand site with an editorial hero, collection storytelling, product showcases, and private consultation booking.",
+      cardSummary: "Luxury cosmetics brand site: editorial storytelling, product showcases, and consultation booking.",
+      role: "Designed & built end to end",
+      year: "2026",
+      tools: "Web Design, Frontend",
+      metrics: [
+        { value: "Editorial", label: "magazine-style layout system" },
+        { value: "Responsive", label: "mobile-first breakpoints" },
+        { value: "Consultations", label: "private booking flow" }
+      ],
+      world: "cream",
+      accent: "#B0656B",
+      image: "assets/aurore-hero.jpg",
+      overviewImage: "assets/aurore-collection.jpg",
+      processImage1: "assets/aurore-products.jpg",
+      processImage2: "assets/aurore-footer.jpg",
+      resultImage: "assets/aurore-hero.jpg",
+      alt: "Aurore cosmetics brand site",
+      problem: [
+        "A cosmetics brand needs a storefront that feels as considered as its products: the site has to carry the brand's editorial voice, not just a product grid.",
+        "The build needed a warm, luxury-first visual language, clear collection navigation, product detail, and a low-friction path to private consultations."
+      ],
+      process: [
+        "A magazine-inspired layout system: oversized serif display type on a warm cream canvas, generous whitespace, and imagery treated as editorial content rather than catalogue thumbnails.",
+        "Sections are paced like spreads - hero, brand story, collection, products, and consultation - so each screen carries one message and one action, with booking never more than a click away."
+      ],
+      result: "A complete cosmetics brand site: editorial hero, collection storytelling, product showcases, and a private consultation flow, fully responsive and live at aurore-make-up-brand.vercel.app."
     }
   ]
 };

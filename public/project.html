@@ -18,13 +18,20 @@
     .splash-logo, .splash-ghost { position: absolute; top: 0; left: 0; width: 72px; height: 72px; will-change: transform; }
     .splash-ghost { opacity: 0.16; }
 
-    .cs { --cs-accent: #0a0a0a; --cs-tint: #ece5da; --cs-fg: #0a0a0a; --cs-border: #e3ded2; --cs-muted: #8a8578; font-family: Inter, sans-serif; color: #0a0a0a; background: var(--cs-tint); }
-    .cs-hero { background: var(--cs-accent); color: var(--cs-fg); padding: 150px clamp(20px, 5vw, 48px) clamp(52px, 8vw, 88px); }
+    .cs { --cs-accent: #0a0a0a; --cs-tint: #ece5da; --cs-fg: #0a0a0a; --cs-border: #e3ded2; --cs-muted: #5c574c; font-family: Inter, sans-serif; color: #0a0a0a; background: var(--cs-tint); }
+    .page-project .site-header .nav__logo-text,
+    .page-project .site-header .nav__link {
+      color: #F7F3EA;
+    }
+    .page-project .site-header .nav__link::after {
+      background-color: #F7F3EA;
+    }
+    .cs-hero { background: color-mix(in srgb, var(--cs-accent) 62%, #111110); color: #F7F3EA; padding: 150px clamp(20px, 5vw, 48px) clamp(52px, 8vw, 88px); }
     .cs-hero-inner { max-width: 920px; margin: 0 auto; }
-    .cs-hero .cs-eyebrow { color: var(--cs-fg); }
-    .cs-hero .cs-eyebrow::before { background: var(--cs-fg); }
-    .cs-hero .cs-title { color: var(--cs-fg); margin-bottom: 14px; }
-    .cs-hero .cs-sub { color: var(--cs-fg); margin-bottom: 0; }
+    .cs-hero .cs-eyebrow { color: #F7F3EA; }
+    .cs-hero .cs-eyebrow::before { background: #F7F3EA; }
+    .cs-hero .cs-title { color: #F7F3EA; margin-bottom: 14px; }
+    .cs-hero .cs-sub { color: #F7F3EA; margin-bottom: 0; }
     .cs-wrap { max-width: 920px; margin: 0 auto; padding: clamp(44px, 6vw, 72px) clamp(20px, 5vw, 48px) 120px; }
     .cs-eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cs-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
     .cs-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cs-accent); }
@@ -35,7 +42,7 @@
     .cs-figure { margin: 0 0 8px; }
     .cs-figure img { width: 100%; aspect-ratio: 1350 / 767; object-fit: cover; display: block; border-radius: 14px; border: 1px solid var(--cs-border); background: #fff; }
     .cs-cap { display: flex; gap: 10px; font-size: 12.5px; color: var(--cs-muted); letter-spacing: 0.08em; text-transform: uppercase; margin: 10px 2px 0; }
-    .cs-cap b { color: var(--cs-accent); font-weight: 600; }
+    .cs-cap b { color: #111110; font-weight: 600; }
     .cs-lede { font-size: 1.2rem; line-height: 1.75; margin: 40px 0 0; }
     .cs-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 28px 0 8px; }
     .cs-metric { border: 1px solid var(--cs-border); border-radius: 14px; padding: 18px 16px; background: rgba(255, 255, 255, 0.55); }

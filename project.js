@@ -575,23 +575,29 @@ const root = document.getElementById("project-root");
 
       <!-- SECTION 6: FOOTER (full-width) -->
       <footer class="site-footer">
+        <div class="footer-cta">
+          <span class="footer-cta__label">[ Ready when you are ]</span>
+          <a class="footer-cta__link" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+        </div>
         <div class="footer-inner">
           <div class="footer-brand">
             <span class="footer-logo"><img src="assets/logo.svg" alt="" class="footer-logo-mark" width="24" height="24"><span class="footer-logo-text">Arem</span></span>
-            <p class="footer-sentence">Based in Nigeria, open to the right project.</p>
+            <p class="footer-sentence">Working remotely, open to the right project.</p>
+            <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work</p>
           </div>
           <div class="footer-links">
             <div class="footer-nav-col">
-              <h4 class="footer-nav-title">Pages</h4>
+              <h3 class="footer-nav-title">Pages</h3>
               <ul class="footer-link-list" id="footer-pages-list">
                 <li><a href="index.html#work" class="footer-link">Work</a></li>
+                <li><a href="index.html#statement" class="footer-link">About</a></li>
                 <li><a href="design.html" class="footer-link">Design</a></li>
                 <li><a href="writing.html" class="footer-link">Writing</a></li>
                 <li><a href="#contact" class="footer-link">Contact</a></li>
               </ul>
             </div>
             <div class="footer-nav-col">
-              <h4 class="footer-nav-title">Social</h4>
+              <h3 class="footer-nav-title">Social</h3>
               <ul class="footer-link-list" id="footer-social-list">
                 <li><a href="https://github.com/Arem-ee" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new window)">GitHub</a></li>
                 <li><a href="https://www.linkedin.com/in/toromadeabdulrahman" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new window)">LinkedIn</a></li>
