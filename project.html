@@ -13,63 +13,68 @@
   <link rel="stylesheet" href="project.css">
   <style>
     /* ===== Case study layout (project.html only) ===== */
-    #splash { position: fixed; inset: 0; background: #ece5da; z-index: 9999; overflow: hidden; transition: opacity 0.5s ease; }
+    #splash { position: fixed; inset: 0; background: var(--bg); z-index: 9999; overflow: hidden; transition: opacity 0.5s ease; }
     #splash.is-hidden { opacity: 0; pointer-events: none; }
     .splash-logo, .splash-ghost { position: absolute; top: 0; left: 0; width: 72px; height: 72px; will-change: transform; }
     .splash-ghost { opacity: 0.16; }
 
-    .cs { --cs-accent: #0a0a0a; --cs-tint: #ece5da; --cs-fg: #0a0a0a; --cs-border: #e3ded2; --cs-muted: #5c574c; font-family: Inter, sans-serif; color: #0a0a0a; background: var(--cs-tint); }
+    .cs { --cs-accent: #0a0a0a; --cs-tint: #ece5da; --cs-fg: #0a0a0a; --cs-border: #e3ded2; --cs-muted: #5c574c; font-family: var(--font-body); color: var(--ink); background: var(--bg); }
     .page-project .site-header .nav__logo-text,
     .page-project .site-header .nav__link {
-      color: #F7F3EA;
+      color: var(--cream);
     }
     .page-project .site-header .nav__link::after {
-      background-color: #F7F3EA;
+      background-color: var(--signal);
     }
-    .cs-hero { background: color-mix(in srgb, var(--cs-accent) 62%, #111110); color: #F7F3EA; padding: 150px clamp(20px, 5vw, 48px) clamp(52px, 8vw, 88px); }
-    .cs-hero-inner { max-width: 920px; margin: 0 auto; }
-    .cs-hero .cs-eyebrow { color: #F7F3EA; }
-    .cs-hero .cs-eyebrow::before { background: #F7F3EA; }
-    .cs-hero .cs-title { color: #F7F3EA; margin-bottom: 14px; }
-    .cs-hero .cs-sub { color: #F7F3EA; margin-bottom: 0; }
-    .cs-wrap { max-width: 920px; margin: 0 auto; padding: clamp(44px, 6vw, 72px) clamp(20px, 5vw, 48px) 120px; }
-    .cs-eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cs-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-    .cs-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cs-accent); }
-    .cs-title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(2.5rem, 6.5vw, 4.25rem); line-height: 1.02; letter-spacing: -0.035em; margin: 18px 0 10px; }
-    .cs-sub { color: var(--cs-muted); font-size: 1rem; margin: 0 0 22px; }
-    .cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
-    .cs-chip { font-size: 13px; padding: 6px 14px; border: 1px solid var(--cs-border); border-radius: 999px; background: rgba(255, 255, 255, 0.55); }
+    .page-project .site-header .nav__list li:last-child .nav__link {
+      background-color: var(--cream);
+      color: var(--ink);
+    }
+    .cs-hero { background: var(--ink); color: var(--cream); padding: 150px clamp(20px, 5vw, 48px) clamp(52px, 8vw, 88px); }
+    .cs-hero-inner { max-width: var(--max-width, 1280px); margin: 0 auto; }
+    .cs-hero .cs-eyebrow { color: var(--acid); }
+    .cs-hero .cs-eyebrow::before { background: var(--acid); }
+    .cs-hero .cs-title { color: var(--cream); margin-bottom: 18px; }
+    .cs-hero .cs-sub { color: var(--cream); opacity: 0.7; margin-bottom: 0; }
+    .cs-wrap { max-width: var(--max-width, 1280px); margin: 0 auto; padding: clamp(44px, 6vw, 72px) clamp(20px, 5vw, 48px) 120px; }
+    .cs-eyebrow { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); opacity: 0.75; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+    .cs-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 0; background: var(--signal); }
+    .cs-title { font-family: var(--font-heading); font-stretch: 125%; font-weight: 900; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase; margin: 18px 0 12px; }
+    .cs-sub { color: var(--ink); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 22px; }
+    .cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 44px; }
+    .cs-chip { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 12px; border: 1px solid var(--ink); border-radius: 0; background: transparent; }
     .cs-figure { margin: 0 0 8px; }
-    .cs-figure img { width: 100%; aspect-ratio: 1350 / 767; object-fit: cover; display: block; border-radius: 14px; border: 1px solid var(--cs-border); background: #fff; }
-    .cs-cap { display: flex; gap: 10px; font-size: 12.5px; color: var(--cs-muted); letter-spacing: 0.08em; text-transform: uppercase; margin: 10px 2px 0; }
-    .cs-cap b { color: #111110; font-weight: 600; }
-    .cs-lede { font-size: 1.2rem; line-height: 1.75; margin: 40px 0 0; }
-    .cs-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 28px 0 8px; }
-    .cs-metric { border: 1px solid var(--cs-border); border-radius: 14px; padding: 18px 16px; background: rgba(255, 255, 255, 0.55); }
-    .cs-metric b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--cs-accent); letter-spacing: -0.02em; }
-    .cs-metric span { font-size: 12.5px; color: var(--cs-muted); }
-    .cs-section { margin-top: 72px; }
-    .cs-sec-head { display: flex; align-items: baseline; gap: 14px; border-top: 1px solid var(--cs-border); padding-top: 22px; margin-bottom: 22px; }
-    .cs-sec-num { font-family: "Space Grotesk", sans-serif; font-size: 13px; color: var(--cs-accent); font-weight: 700; letter-spacing: 0.12em; }
-    .cs-sec-title { font-family: "Space Grotesk", sans-serif; font-size: 1.35rem; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
-    .cs-section p { line-height: 1.78; margin: 0 0 1rem; }
-    .cs-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 26px 0 6px; }
+    .cs-figure img { width: 100%; aspect-ratio: 1350 / 767; object-fit: cover; display: block; border-radius: 0; border: 1px solid var(--ink); background: var(--cream); box-shadow: 10px 10px 0 var(--ink); }
+    .cs-cap { display: flex; gap: 10px; font-family: var(--font-mono); font-size: 0.625rem; color: var(--ink); opacity: 0.65; letter-spacing: 0.08em; text-transform: uppercase; margin: 16px 2px 0; }
+    .cs-cap b { color: var(--ink); opacity: 1; font-weight: 700; }
+    .cs-lede { font-size: 1.125rem; line-height: 1.8; margin: 48px 0 0; max-width: 720px; }
+    .cs-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 32px 0 8px; border: 1px solid var(--ink); }
+    .cs-metric { border-right: 1px solid var(--ink); padding: 20px 16px; background: transparent; }
+    .cs-metric:last-child { border-right: 0; }
+    .cs-metric b { display: block; font-family: var(--font-heading); font-stretch: 120%; font-size: 1.5rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .cs-metric span { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); opacity: 0.6; }
+    .cs-section { margin-top: 80px; }
+    .cs-sec-head { display: flex; align-items: baseline; gap: 14px; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: 24px; }
+    .cs-sec-num { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--signal); font-weight: 700; letter-spacing: 0.12em; }
+    .cs-sec-title { font-family: var(--font-heading); font-stretch: 120%; font-size: 1.35rem; font-weight: 800; text-transform: uppercase; margin: 0; letter-spacing: -0.02em; }
+    .cs-section p { line-height: 1.8; margin: 0 0 1rem; max-width: 720px; }
+    .cs-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 32px 0 6px; }
     .cs-gate-zone { position: relative; height: 240vh; }
     .cs-gate-stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; align-items: center; justify-content: center; background: var(--gate-bg, transparent); }
-    .cs-gate { position: relative; display: block; width: min(880px, calc(100vw - 48px)); border-radius: 18px; overflow: hidden; text-decoration: none; color: #fff; border: 1px solid var(--cs-border); transform-origin: 50% 50%; will-change: transform, border-radius; box-shadow: 0 30px 70px -34px rgba(10, 10, 10, 0.5); }
+    .cs-gate { position: relative; display: block; width: min(880px, calc(100vw - 48px)); border-radius: 0; overflow: hidden; text-decoration: none; color: #fff; border: 1px solid var(--ink); transform-origin: 50% 50%; will-change: transform, border-radius; box-shadow: 14px 14px 0 var(--ink); }
     .cs-gate img { width: 100%; aspect-ratio: 1350 / 767; object-fit: cover; display: block; }
-    .cs-gate-progress { position: absolute; left: 50%; bottom: clamp(18px, 4vh, 44px); transform: translateX(-50%); width: min(280px, 60vw); height: 3px; border-radius: 99px; background: var(--gate-fg-soft, rgba(10, 10, 10, 0.14)); overflow: hidden; }
+    .cs-gate-progress { position: absolute; left: 50%; bottom: clamp(18px, 4vh, 44px); transform: translateX(-50%); width: min(280px, 60vw); height: 3px; border-radius: 0; background: rgba(247, 243, 234, 0.28); overflow: hidden; }
     .cs-gate-progress span { display: block; width: 0%; height: 100%; background: var(--gate-fg, var(--cs-accent)); }
     #cs-transition { position: fixed; inset: 0; z-index: 9998; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
     #cs-transition.is-on { opacity: 1; pointer-events: auto; }
     .cs-gate-veil { position: absolute; inset: 0; opacity: 0.5; background: linear-gradient(to top, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.25) 45%, rgba(10, 10, 10, 0.05) 70%); }
     .cs-gate-copy { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(20px, 4vw, 40px); display: block; }
-    .cs-gate-k { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; opacity: 0.85; }
-    .cs-gate-t { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; display: block; margin: 6px 0 4px; }
-    .cs-gate-h { font-size: 14px; color: rgba(255, 255, 255, 0.75); display: block; }
-    .cs-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; font-size: 14px; }
-    .cs-foot a { color: #0a0a0a; text-decoration: none; border-bottom: 1px solid transparent; }
-    .cs-foot a:hover { border-bottom-color: var(--cs-accent); }
+    .cs-gate-k { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; opacity: 0.85; }
+    .cs-gate-t { font-family: var(--font-heading); font-stretch: 120%; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; display: block; margin: 6px 0 4px; }
+    .cs-gate-h { font-family: var(--font-mono); font-size: 0.75rem; color: rgba(255, 255, 255, 0.75); display: block; }
+    .cs-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cs-foot a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+    .cs-foot a:hover { border-bottom-color: var(--ink); }
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
     @media (max-width: 720px) {
@@ -96,8 +101,8 @@
       <a href="index.html#hero" class="nav__logo"><img src="assets/logo.svg" alt="" class="nav__logo-mark" width="22" height="22"><span class="nav__logo-text">Arem</span></a>
       <ul class="nav__list">
         <li><a href="index.html#work" class="nav__link">Work</a></li>
+        <li><a href="index.html#statement" class="nav__link">About</a></li>
         <li><a href="design.html" class="nav__link">Design</a></li>
-        <li><a href="writing.html" class="nav__link">Writing</a></li>
         <li><a href="index.html#contact" class="nav__link">Contact</a></li>
       </ul>
     </nav>
@@ -142,7 +147,7 @@
         return (a || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("");
       }
       function figure(src, alt, capNum, capLabel) {
-        return '<figure class="cs-figure reveal"><picture><source type="image/webp" srcset="' + esc(webp(src)) + '"><img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"></picture><figcaption class="cs-cap"><b>' + capNum + '</b> ' + capLabel + '</figcaption></figure>';
+        return '<figure class="cs-figure reveal"><img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><figcaption class="cs-cap"><b>' + capNum + '</b> ' + capLabel + '</figcaption></figure>';
       }
 
       function hexToRgb(hex) {
@@ -192,7 +197,7 @@
         '<div class="cs-gate-zone" id="gate-zone" data-href="' + esc(gateHref) + '" data-enter="' + esc(gateEnter) + '" data-accent="' + esc(gateAccent) + '" style="' + gateStyle + '">' +
           '<div class="cs-gate-stage">' +
             '<a class="cs-gate" id="gate-card" href="' + esc(gateHref) + '">' +
-              '<picture><source type="image/webp" srcset="' + esc(webp(gateImg)) + '"><img src="' + esc(gateImg) + '" alt="" loading="lazy" decoding="async"></picture>' +
+              '<img src="' + esc(gateImg) + '" alt="" loading="lazy" decoding="async">' +
               '<span class="cs-gate-veil"></span>' +
               '<span class="cs-gate-copy"><span class="cs-gate-k">' + esc(gateLabel) + '</span>' +
               '<span class="cs-gate-t">' + esc(gateTitle) + '</span>' +
