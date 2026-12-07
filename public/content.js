@@ -76,9 +76,9 @@ window.SITE = {
       world: "sage",
       accent: "#2F6BFF",
       image: "assets/propeida-live-hero.jpg",
-      overviewImage: "assets/propeida-live-learn.jpg",
-      processImage1: "assets/propeida-live-practice.jpg",
-      processImage2: "assets/propeida-live-exams.jpg",
+      overviewImage: "assets/propeida-live-practice.jpg",
+      processImage1: "assets/propeida-live-exams.jpg",
+      processImage2: "assets/propeida-live-learn.jpg",
       resultImage: "assets/propeida-live-blog.jpg",
       alt: "Propeida exam-prep platform live site",
       problem: [
