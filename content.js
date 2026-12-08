@@ -81,6 +81,7 @@ window.SITE = {
       processImage2: "assets/propeida-live-learn.jpg",
       resultImage: "assets/propeida-live-blog.jpg",
       alt: "Propeida exam-prep platform live site",
+      showcaseImage: "assets/propeida-full.jpg",
       problem: [
         "Students preparing for university entrance exams had no structured way to practice and measure themselves against other candidates. PrepIQ started as a practice question bank; the move to Propeida added the competitive and administrative layers that make the platform useful to institutions.",
         "The product needed practice questions with explanations, per-exam leaderboards, an admin surface for publishing questions without code, and referral tracking so growth is measurable."
@@ -243,6 +244,7 @@ window.SITE = {
       processImage2: "assets/aurore-footer.jpg",
       resultImage: "assets/aurore-hero.jpg",
       alt: "Aurore cosmetics brand site",
+      showcaseImage: "assets/aurore-full.png",
       problem: [
         "A cosmetics brand needs a storefront that feels as considered as its products: the site has to carry the brand's editorial voice, not just a product grid.",
         "The build needed a warm, luxury-first visual language, clear collection navigation, product detail, and a low-friction path to private consultations."

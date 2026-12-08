@@ -19,62 +19,53 @@
     .splash-ghost { opacity: 0.16; }
 
     .cs { --cs-accent: #0a0a0a; --cs-tint: #ece5da; --cs-fg: #0a0a0a; --cs-border: #e3ded2; --cs-muted: #5c574c; font-family: var(--font-body); color: var(--ink); background: var(--bg); }
-    .page-project .site-header .nav__logo-text,
-    .page-project .site-header .nav__link {
-      color: var(--cream);
-    }
-    .page-project .site-header .nav__link::after {
-      background-color: var(--signal);
-    }
-    .page-project .site-header .nav__list li:last-child .nav__link {
-      background-color: var(--cream);
-      color: var(--ink);
-    }
-    .cs-hero { background: color-mix(in srgb, var(--cs-accent) 62%, #111110); color: var(--cream); padding: 150px clamp(20px, 5vw, 48px) clamp(52px, 8vw, 88px); }
-    .cs-hero-inner { max-width: var(--max-width, 1280px); margin: 0 auto; }
-    .cs-hero .cs-eyebrow { color: var(--acid); }
-    .cs-hero .cs-eyebrow::before { background: var(--acid); }
-    .cs-hero .cs-title { color: var(--cream); margin-bottom: 18px; }
-    .cs-hero .cs-sub { color: var(--cream); opacity: 0.7; margin-bottom: 0; }
-    .cs-wrap { max-width: var(--max-width, 1280px); margin: 0 auto; padding: clamp(44px, 6vw, 72px) clamp(20px, 5vw, 48px) 120px; }
-    .cs-eyebrow { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); opacity: 0.75; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-    .cs-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 0; background: var(--signal); }
-    .cs-title { font-family: var(--font-heading); font-stretch: 125%; font-weight: 900; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase; margin: 18px 0 12px; }
-    .cs-sub { color: var(--ink); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 22px; }
-    .cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 44px; }
-    .cs-chip { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 12px; border: 1px solid var(--ink); border-radius: 0; background: transparent; }
+    .cs-hero { background: var(--bg); color: var(--ink); padding: 132px clamp(20px, 5vw, 48px) clamp(36px, 5vw, 56px); text-align: center; }
+    .cs-hero-inner { max-width: 980px; margin: 0 auto; }
+    .cs-hero .cs-eyebrow { color: var(--ink-soft); }
+    .cs-hero .cs-eyebrow::before { background: var(--cs-accent, var(--ink)); }
+    .cs-hero .cs-title { color: var(--ink); margin-bottom: 12px; }
+    .cs-hero .cs-sub { color: var(--ink-soft); margin-bottom: 0; }
+    .cs-wrap { max-width: var(--max-width, 1080px); margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(20px, 5vw, 48px) 120px; }
+    .cs-eyebrow { font-family: var(--font-body); font-size: 0.875rem; letter-spacing: 0; text-transform: none; color: var(--ink-soft); opacity: 1; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .cs-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cs-accent, var(--ink)); }
+    .cs-title { font-family: var(--font-heading); font-stretch: normal; font-weight: 600; font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: 1.02; letter-spacing: -0.04em; text-transform: none; margin: 16px 0 12px; }
+    .cs-sub { color: var(--ink-soft); font-family: var(--font-body); font-size: 1.3125rem; letter-spacing: -0.01em; text-transform: none; margin: 0 0 0; }
+    .cs-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-bottom: 44px; }
+    .cs-chip { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; padding: 0; border: none; border-radius: 0; background: transparent; color: var(--ink-soft); }
+    .cs-chip + .cs-chip::before { content: "\00B7"; margin: 0 10px; color: var(--ink-soft); }
     .cs-figure { margin: 0 0 8px; }
-    .cs-figure img { width: 100%; aspect-ratio: 1350 / 767; object-fit: cover; display: block; border-radius: 0; border: 1px solid var(--ink); background: var(--cream); box-shadow: 10px 10px 0 var(--ink); }
-    .cs-cap { display: flex; gap: 10px; font-family: var(--font-mono); font-size: 0.625rem; color: var(--ink); opacity: 0.65; letter-spacing: 0.08em; text-transform: uppercase; margin: 16px 2px 0; }
-    .cs-cap b { color: var(--ink); opacity: 1; font-weight: 700; }
-    .cs-lede { font-size: 1.125rem; line-height: 1.8; margin: 48px 0 0; max-width: 720px; }
-    .cs-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 32px 0 8px; border: 1px solid var(--ink); }
-    .cs-metric { border-right: 1px solid var(--ink); padding: 20px 16px; background: transparent; }
-    .cs-metric:last-child { border-right: 0; }
-    .cs-metric b { display: block; font-family: var(--font-heading); font-stretch: 120%; font-size: 1.5rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-    .cs-metric span { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); opacity: 0.6; }
-    .cs-section { margin-top: 80px; }
-    .cs-sec-head { display: flex; align-items: baseline; gap: 14px; border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: 24px; }
-    .cs-sec-num { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--signal); font-weight: 700; letter-spacing: 0.12em; }
-    .cs-sec-title { font-family: var(--font-heading); font-stretch: 120%; font-size: 1.35rem; font-weight: 800; text-transform: uppercase; margin: 0; letter-spacing: -0.02em; }
-    .cs-section p { line-height: 1.8; margin: 0 0 1rem; max-width: 720px; }
-    .cs-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 32px 0 6px; }
+    .cs-figure img { width: 100%; aspect-ratio: 1350 / 767; object-fit: cover; display: block; border-radius: 18px; border: none; background: var(--bg-soft); box-shadow: none; }
+    .cs-figure--full img { aspect-ratio: auto; height: auto; object-fit: contain; border: 1px solid var(--line); }
+    .cs-cap { display: flex; gap: 8px; font-family: var(--font-body); font-size: 0.75rem; color: var(--ink-soft); opacity: 1; letter-spacing: 0; text-transform: none; margin: 12px 2px 0; }
+    .cs-cap b { color: var(--ink); opacity: 1; font-weight: 500; }
+    .cs-lede { font-size: 1.3125rem; line-height: 1.5; margin: 44px auto 0; max-width: 780px; color: var(--ink); text-align: center; }
+    .cs-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 32px 0 8px; border: none; }
+    .cs-metric { border: none; padding: 24px 20px; background: var(--bg-soft); border-radius: 18px; }
+    .cs-metric:last-child { border-right: none; }
+    .cs-metric b { display: block; font-family: var(--font-heading); font-stretch: normal; font-size: 1.75rem; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+    .cs-metric span { font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0; text-transform: none; color: var(--ink-soft); opacity: 1; }
+    .cs-section { margin-top: 72px; }
+    .cs-sec-head { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; margin-bottom: 20px; }
+    .cs-sec-num { font-family: var(--font-body); font-size: 0.8125rem; color: var(--ink-soft); font-weight: 400; letter-spacing: 0; }
+    .cs-sec-title { font-family: var(--font-heading); font-stretch: normal; font-size: 1.5rem; font-weight: 600; text-transform: none; margin: 0; letter-spacing: -0.02em; }
+    .cs-section p { line-height: 1.65; margin: 0 0 1rem; max-width: 760px; }
+    .cs-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 28px 0 6px; }
     .cs-gate-zone { position: relative; height: 240vh; }
     .cs-gate-stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; align-items: center; justify-content: center; background: var(--gate-bg, transparent); }
-    .cs-gate { position: relative; display: block; width: min(880px, calc(100vw - 48px)); border-radius: 0; overflow: hidden; text-decoration: none; color: #fff; border: 1px solid var(--ink); transform-origin: 50% 50%; will-change: transform, border-radius; box-shadow: 14px 14px 0 var(--ink); }
+    .cs-gate { position: relative; display: block; width: min(880px, calc(100vw - 48px)); border-radius: 18px; overflow: hidden; text-decoration: none; color: #fff; border: none; transform-origin: 50% 50%; will-change: transform, border-radius; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14); }
     .cs-gate img { width: 100%; aspect-ratio: 1350 / 767; object-fit: cover; display: block; }
-    .cs-gate-progress { position: absolute; left: 50%; bottom: clamp(18px, 4vh, 44px); transform: translateX(-50%); width: min(280px, 60vw); height: 3px; border-radius: 0; background: rgba(247, 243, 234, 0.28); overflow: hidden; }
-    .cs-gate-progress span { display: block; width: 0%; height: 100%; background: var(--gate-fg, var(--cs-accent)); }
+    .cs-gate-progress { position: absolute; left: 50%; bottom: clamp(18px, 4vh, 44px); transform: translateX(-50%); width: min(280px, 60vw); height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+    .cs-gate-progress span { display: block; width: 0%; height: 100%; background: #fff; }
     #cs-transition { position: fixed; inset: 0; z-index: 9998; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
     #cs-transition.is-on { opacity: 1; pointer-events: auto; }
     .cs-gate-veil { position: absolute; inset: 0; opacity: 0.5; background: linear-gradient(to top, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.25) 45%, rgba(10, 10, 10, 0.05) 70%); }
     .cs-gate-copy { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(20px, 4vw, 40px); display: block; }
-    .cs-gate-k { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; opacity: 0.85; }
-    .cs-gate-t { font-family: var(--font-heading); font-stretch: 120%; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; display: block; margin: 6px 0 4px; }
-    .cs-gate-h { font-family: var(--font-mono); font-size: 0.75rem; color: rgba(255, 255, 255, 0.75); display: block; }
-    .cs-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    .cs-foot a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-    .cs-foot a:hover { border-bottom-color: var(--ink); }
+    .cs-gate-k { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: #fff; opacity: 0.85; }
+    .cs-gate-t { font-family: var(--font-heading); font-stretch: normal; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 600; text-transform: none; letter-spacing: -0.02em; display: block; margin: 6px 0 4px; }
+    .cs-gate-h { font-family: var(--font-body); font-size: 0.875rem; color: rgba(255, 255, 255, 0.75); display: block; }
+    .cs-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; font-family: var(--font-body); font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+    .cs-foot a { color: #0066cc; text-decoration: none; border-bottom: none; padding-bottom: 0; }
+    .cs-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
     @media (max-width: 720px) {
@@ -148,6 +139,9 @@
       }
       function figure(src, alt, capNum, capLabel) {
         return '<figure class="cs-figure reveal"><img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><figcaption class="cs-cap"><b>' + capNum + '</b> ' + capLabel + '</figcaption></figure>';
+      }
+      function showcase(src, alt) {
+        return '<figure class="cs-figure cs-figure--full reveal"><img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><figcaption class="cs-cap"><b>01</b> Full page</figcaption></figure>';
       }
 
       function hexToRgb(hex) {
@@ -223,15 +217,15 @@
           '</div></header>' +
           '<div class="cs-wrap">' +
             '<div class="cs-chips">' + chipHtml + '</div>' +
-            figure(p.overviewImage || p.image, p.alt || p.title, "01", "Overview") +
-            '<p class="cs-lede">' + esc(p.summary || "") + '</p>' +
+            (p.showcaseImage ? showcase(p.showcaseImage, p.alt || p.title) : figure(p.overviewImage || p.image, p.alt || p.title, "01", "Overview")) +
             (metricHtml ? '<div class="cs-metrics reveal">' + metricHtml + '</div>' : '') +
-            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">01</span><h2 class="cs-sec-title">Problem</h2></div>' + paras(p.problem) + '</section>' +
-            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">02</span><h2 class="cs-sec-title">Process</h2></div>' + paras(p.process) +
-              '<div class="cs-duo">' +               figure(p.processImage1 || p.image, (p.alt || p.title) + ": process", "02", "Process") + figure(p.processImage2 || p.image, (p.alt || p.title) + ": process", "03", "Process") + '</div></section>' +
-            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">03</span><h2 class="cs-sec-title">Result</h2></div><p>' + esc(p.result || "") + '</p>' +
-              figure(p.resultImage || p.image, (p.alt || p.title) + ": shipped", "04", "Shipped") + '</section>' +
-            '<div class="cs-foot"><a href="index.html#work">← All work</a>' + (prev ? '<a href="project.html?p=' + esc(prev.slug) + '">Previous: ' + esc(prev.title) + '</a>' : '<span></span>') + '</div>' +
+            '<p class="cs-lede">' + esc(p.summary || "") + '</p>' +
+            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">01</span><h2 class="cs-sec-title">The problem</h2></div>' + paras(p.problem) + '</section>' +
+            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">02</span><h2 class="cs-sec-title">What I built</h2></div>' + paras(p.process) +
+              (p.showcaseImage ? '' : '<div class="cs-duo">' +               figure(p.processImage1 || p.image, (p.alt || p.title) + ": process", "02", "Process") + figure(p.processImage2 || p.image, (p.alt || p.title) + ": process", "03", "Process") + '</div>') + '</section>' +
+            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">03</span><h2 class="cs-sec-title">What changed</h2></div><p>' + esc(p.result || "") + '</p>' +
+              (p.showcaseImage ? '' : figure(p.resultImage || p.image, (p.alt || p.title) + ": shipped", "04", "Shipped")) + '</section>' +
+            '<div class="cs-foot"><a href="index.html#work">← All work</a>' + (prev ? '<a href="project.html?p=' + esc(prev.slug) + '">← ' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a href="project.html?p=' + esc(next.slug) + '">' + esc(next.title) + ' →</a>' : '<span></span>') + '</div>' +
           '</div>' +
           gateHtml +
         '</div>';

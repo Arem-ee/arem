@@ -261,22 +261,32 @@ function buildFooter(container) {
   const socialHtml = social
     .map((s) => `<li><a href="${s.href}" class="footer-link" target="_blank" rel="noopener noreferrer">${s.label}</a></li>`)
     .join("");
+  const projectsHtml = (SITE.projects || [])
+    .slice(0, 6)
+    .map((p) => `<li><a href="${withBase("project.html?p=" + p.slug)}" class="footer-link">${p.title}</a></li>`)
+    .join("");
 
   footerEl.innerHTML = `
-    <div class="footer-cta">
-      <span class="footer-cta__label">[ Ready when you are ]</span>
-      <a class="footer-cta__link" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+    <div class="footer-ribbon" aria-hidden="true">
+      <div class="footer-ribbon__track">
+        <span>Available for work &#10033; Open to freelance &#10033; Remote &#10033; Let's build something &#10033; </span>
+        <span>Available for work &#10033; Open to freelance &#10033; Remote &#10033; Let's build something &#10033; </span>
+      </div>
     </div>
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="footer-logo"><img src="${base}assets/logo.svg" alt="" class="footer-logo-mark" width="24" height="24"><span class="footer-logo-text">${brandName}</span></span>
         <p class="footer-sentence">${footerDesc}</p>
-        <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work</p>
+        <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work &middot; <span data-clock>--:--:--</span> local</p>
       </div>
       <div class="footer-links">
         <div class="footer-nav-col">
           <h3 class="footer-nav-title">Pages</h3>
           <ul class="footer-link-list" id="footer-pages-list">${pagesHtml}</ul>
+        </div>
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">Selected work</h3>
+          <ul class="footer-link-list" id="footer-projects-list">${projectsHtml}</ul>
         </div>
         <div class="footer-nav-col">
           <h3 class="footer-nav-title">Social</h3>
@@ -291,6 +301,26 @@ function buildFooter(container) {
   `;
 
   initForm();
+  initFooterClock();
+}
+
+/**
+ * Keeps every footer clock readout ticking on pages that do not run main.js
+ */
+function initFooterClock() {
+  const clocks = document.querySelectorAll("[data-clock]");
+  if (!clocks.length) return;
+
+  function tick() {
+    const now = new Date();
+    const parts = [now.getHours(), now.getMinutes(), now.getSeconds()]
+      .map((n) => String(n).padStart(2, "0"))
+      .join(":");
+    clocks.forEach((el) => { el.textContent = parts; });
+  }
+
+  tick();
+  setInterval(tick, 1000);
 }
 
 /**

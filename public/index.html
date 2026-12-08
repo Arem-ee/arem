@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <style>html{background:#F1E6E1} html:not(.is-ready) body{opacity:0} body{transition:opacity .35s ease}</style>
+  <style>html{background:#ffffff} html:not(.is-ready) body{opacity:0} body{transition:opacity .35s ease}</style>
   <noscript><style>html:not(.is-ready) body{opacity:1}</style></noscript>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -86,6 +86,10 @@
           </div>
           <p class="hero__tagline">Fullstack Developer <span aria-hidden="true">&times;</span> AI Engineer</p>
           <p class="hero__subtext" id="hero-subtext-left">I'm Arem, a fullstack developer and AI engineer. I build products end to end, from architecture to shipped code.</p>
+          <div class="hero__actions">
+            <a class="hero__cta" href="#work">View work</a>
+            <a class="hero__link" href="#contact">Get in touch <span aria-hidden="true">&rsaquo;</span></a>
+          </div>
         </div>
 
         <!-- 3D dev-logo constellation -->
@@ -178,12 +182,25 @@
       </div>
     </section>
 
+    <!-- SECTION 2: STATEMENT -->
+    <section class="statement-section" id="statement">
+      <div class="statement-container">
+        <span class="statement-star" aria-hidden="true">&#10033;</span>
+        <h2 class="statement-title" id="statement-title">A clear two-line statement summarizing your perspective.</h2>
+        <p class="statement-text" id="statement-text">
+          A single paragraph of placeholder text offering further detail about your methodology, principles, and collaborative approach without extraneous decorative elements.
+        </p>
+      </div>
+    </section>
+
     <!-- SECTION 2 & 3: PROJECTS -->
     <section class="projects-section" id="work">
       <div class="section-head">
-        <h2 class="section-title">Work<span class="section-title__count">(06)</span></h2>
+        <h2 class="section-title">Work</h2>
       </div>
       <div class="projects-wrapper" id="projects-wrapper">
+        <div class="work-stage" id="work-stage" aria-hidden="true"></div>
+        <div class="work-list">
         <!-- Card 1 -->
         <article class="project-row project-row--left" data-index="1" data-slug="project-one">
           <div class="project-card">
@@ -192,18 +209,12 @@
                 src="assets/propeida-live-hero.jpg"
                 alt="Propeida exam-prep platform live site"
                 class="project-card__img"
-                width="1280"
-                height="800"
                 loading="lazy"
                 decoding="async"
               >
             </div>
           </div>
           <div class="project-info">
-            <div class="project-info__meta">
-              <span class="project-info__index"></span>
-              <span class="project-info__stack"></span>
-            </div>
             <h3 class="project-info__title">Project One</h3>
             <p class="project-info__desc">A short plain sentence describing the scope and outcome of this project.</p>
             <a href="project.html?p=project-one" class="project-info__link">View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span></a>
@@ -218,18 +229,12 @@
                 src="assets/redact-card.png"
                 alt="Redact privacy app overview"
                 class="project-card__img"
-                width="1280"
-                height="800"
                 loading="lazy"
                 decoding="async"
               >
             </div>
           </div>
           <div class="project-info">
-            <div class="project-info__meta">
-              <span class="project-info__index"></span>
-              <span class="project-info__stack"></span>
-            </div>
             <h3 class="project-info__title">Project Two</h3>
             <p class="project-info__desc">A short plain sentence describing the scope and outcome of this project.</p>
             <a href="project.html?p=project-two" class="project-info__link">View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span></a>
@@ -244,18 +249,12 @@
                 src="assets/stylearem-card.png"
                 alt="StyleArem storefront overview"
                 class="project-card__img"
-                width="1280"
-                height="800"
                 loading="lazy"
                 decoding="async"
               >
             </div>
           </div>
           <div class="project-info">
-            <div class="project-info__meta">
-              <span class="project-info__index"></span>
-              <span class="project-info__stack"></span>
-            </div>
             <h3 class="project-info__title">Project Three</h3>
             <p class="project-info__desc">A short plain sentence describing the scope and outcome of this project.</p>
             <a href="project.html?p=project-three" class="project-info__link">View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span></a>
@@ -270,18 +269,12 @@
                 src="assets/oralcare-card.png"
                 alt="Oralcare dental clinic site overview"
                 class="project-card__img"
-                width="1280"
-                height="800"
                 loading="lazy"
                 decoding="async"
               >
             </div>
           </div>
           <div class="project-info">
-            <div class="project-info__meta">
-              <span class="project-info__index"></span>
-              <span class="project-info__stack"></span>
-            </div>
             <h3 class="project-info__title">Project Four</h3>
             <p class="project-info__desc">A short plain sentence describing the scope and outcome of this project.</p>
             <a href="project.html?p=project-four" class="project-info__link">View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span></a>
@@ -296,18 +289,12 @@
                 src="assets/mobile-landing-page-card.png"
                 alt="Buzz Kitchen mobile landing page prototype"
                 class="project-card__img"
-                width="1280"
-                height="800"
                 loading="lazy"
                 decoding="async"
               >
             </div>
           </div>
           <div class="project-info">
-            <div class="project-info__meta">
-              <span class="project-info__index"></span>
-              <span class="project-info__stack"></span>
-            </div>
             <h3 class="project-info__title">Project Five</h3>
             <p class="project-info__desc">A short plain sentence describing the scope and outcome of this project.</p>
             <a href="project.html?p=project-five" class="project-info__link">View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span></a>
@@ -322,32 +309,23 @@
                 src="assets/aurore-hero.jpg"
                 alt="Aurore cosmetics brand site"
                 class="project-card__img"
-                width="1280"
-                height="800"
                 loading="lazy"
                 decoding="async"
               >
             </div>
           </div>
           <div class="project-info">
-            <div class="project-info__meta">
-              <span class="project-info__index"></span>
-              <span class="project-info__stack"></span>
-            </div>
             <h3 class="project-info__title">Project Six</h3>
             <p class="project-info__desc">A short plain sentence describing the scope and outcome of this project.</p>
             <a href="project.html?p=project-six" class="project-info__link">View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
+        </div>
       </div>
     </section>
 
     <!-- SECTION: CLIENT CHAT -->
     <section class="chat-section" id="chat">
-      <div class="chat-head">
-        <h2 class="chat-head__title">From first message<br>to <em>shipped.</em></h2>
-        <p class="chat-head__note">One client, one thread: brief, build, delivery, thank you.</p>
-      </div>
       <div class="chat-phone">
         <div class="chat-app">
           <header class="chat-app__header">
@@ -373,23 +351,28 @@
               <span class="chat-meta">09:21</span>
             </div>
             <div class="chat-msg chat-msg--out">
-              <p>Doable. I'll scope it today and send you a plan with timeline + price.</p>
+              <p>Doable. Plan: 3 weeks, fixed price, a demo every Friday. Sending the contract now.</p>
               <span class="chat-meta">09:24 <span class="chat-ticks">&#10003;&#10003;</span></span>
             </div>
             <div class="chat-msg chat-msg--in">
-              <p>Perfect 🙏</p>
-              <span class="chat-meta">09:25</span>
+              <p>Perfect. Deposit sent ✅</p>
+              <span class="chat-meta">09:26</span>
             </div>
             <div class="chat-day">Monday, 15 June</div>
             <div class="chat-msg chat-msg--out">
-              <p>Quick update: the storefront and consultation flow are live on staging. Preview below 👇</p>
+              <p>Week one: storefront and the consultation flow are live on staging. Preview below 👇</p>
               <div class="chat-attach">
-                <img src="assets/aurore-collection.jpg" alt="Staging preview of the Aurore storefront" loading="lazy" decoding="async">
+                <img src="assets/aurore-hero.jpg" alt="Staging preview of the Aurore storefront" loading="lazy" decoding="async">
               </div>
               <span class="chat-meta">14:02 <span class="chat-ticks">&#10003;&#10003;</span></span>
             </div>
+            <div class="chat-msg chat-msg--in">
+              <p>This looks incredible already 😍</p>
+              <span class="chat-meta">14:10</span>
+            </div>
+            <div class="chat-day">Tuesday, 23 June</div>
             <div class="chat-msg chat-msg--out">
-              <p>Final build is deployed: <b>aurore-make-up-brand.vercel.app</b> - responsive, booking form wired, all pages shipped.</p>
+              <p>Shipped 🚀 <b>aurore-make-up-brand.vercel.app</b> - responsive, booking form wired, everything deployed.</p>
               <div class="chat-file">
                 <span class="chat-file__icon" aria-hidden="true">ZIP</span>
                 <span class="chat-file__name">aurore-final.zip<small>4.2 MB &middot; deployed</small></span>
@@ -405,29 +388,24 @@
               <span class="chat-meta">16:53</span>
             </div>
             <div class="chat-msg chat-msg--out">
-              <p>Thank you! Glad you love it 🚀</p>
+              <p>Thank you! Glad you love it 🙏</p>
               <span class="chat-meta">16:54 <span class="chat-ticks">&#10003;&#10003;</span></span>
             </div>
             <div class="chat-typing" aria-hidden="true"><span></span><span></span><span></span></div>
           </div>
           <footer class="chat-app__input" aria-hidden="true">
+            <span class="chat-app__icon">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16.5 6v11.5a4 4 0 1 1-8 0V6a2.5 2.5 0 0 1 5 0v10.5a1 1 0 1 1-2 0V6h-2v10.5a3 3 0 1 0 6 0V6a4.5 4.5 0 0 0-9 0v11.5a6 6 0 1 0 12 0V6h-2z"/></svg>
+            </span>
             <span class="chat-app__field" data-composer>Message</span>
+            <span class="chat-app__icon">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 3h6l1 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3l1-2zm3 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+            </span>
             <span class="chat-app__send" data-send>
               <svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
             </span>
           </footer>
         </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: STATEMENT -->
-    <section class="statement-section" id="statement">
-      <div class="statement-container">
-        <span class="statement-star" aria-hidden="true">&#10033;</span>
-        <h2 class="statement-title" id="statement-title">A clear two-line statement summarizing your perspective.</h2>
-        <p class="statement-text" id="statement-text">
-          A single paragraph of placeholder text offering further detail about your methodology, principles, and collaborative approach without extraneous decorative elements.
-        </p>
       </div>
     </section>
 
@@ -507,15 +485,17 @@
 
     <!-- SECTION 6: FOOTER -->
     <footer class="site-footer">
-      <div class="footer-cta">
-        <span class="footer-cta__label">[ Ready when you are ]</span>
-        <a class="footer-cta__link" href="#contact">Start a project <span aria-hidden="true">&rarr;</span></a>
+      <div class="footer-ribbon" aria-hidden="true">
+        <div class="footer-ribbon__track">
+          <span>Available for work &#10033; Open to freelance &#10033; Remote &#10033; Let's build something &#10033; </span>
+          <span>Available for work &#10033; Open to freelance &#10033; Remote &#10033; Let's build something &#10033; </span>
+        </div>
       </div>
       <div class="footer-inner">
         <div class="footer-brand">
           <span class="footer-logo"><img src="assets/logo.svg" alt="" class="footer-logo-mark" width="24" height="24"><span class="footer-logo-text">Arem</span></span>
           <p class="footer-sentence">Working remotely, open to the right project.</p>
-          <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work</p>
+          <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work &middot; <span data-clock>--:--:--</span> local</p>
         </div>
         <div class="footer-links">
           <div class="footer-nav-col">
@@ -525,6 +505,17 @@
               <li><a href="index.html#statement" class="footer-link">About</a></li>
               <li><a href="/design.html" class="footer-link">Design</a></li>
               <li><a href="#contact" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h3 class="footer-nav-title">Selected work</h3>
+            <ul class="footer-link-list" id="footer-projects-list">
+              <li><a href="project.html?p=project-one" class="footer-link">Propeida</a></li>
+              <li><a href="project.html?p=project-two" class="footer-link">Redact</a></li>
+              <li><a href="project.html?p=project-three" class="footer-link">StyleArem</a></li>
+              <li><a href="project.html?p=project-four" class="footer-link">Oralcare</a></li>
+              <li><a href="project.html?p=project-five" class="footer-link">Buzz Kitchen</a></li>
+              <li><a href="project.html?p=project-six" class="footer-link">Aurore</a></li>
             </ul>
           </div>
           <div class="footer-nav-col">

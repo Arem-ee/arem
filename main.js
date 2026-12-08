@@ -199,6 +199,7 @@ function hideSplash() {
  */
 function initLandingApp(prefersReducedMotion) {
   populateSiteContent();
+  setupWorkIndex(prefersReducedMotion);
   setupScrollProgress();
   setupClock();
   setupHero3D(prefersReducedMotion);
@@ -209,6 +210,71 @@ function initLandingApp(prefersReducedMotion) {
   initContactForm(prefersReducedMotion);
   setupSmoothScroll();
   setupProjectTransitions(prefersReducedMotion);
+}
+
+/**
+ * Work index: a pinned preview stage that follows the active project row.
+ * The row crossing the middle of the viewport becomes active, hover previews
+ * immediately, and the stage image crossfades with a gentle 3D tilt.
+ */
+function setupWorkIndex(prefersReducedMotion) {
+  const stage = document.getElementById("work-stage");
+  const rows = Array.from(document.querySelectorAll(".project-row"));
+  if (!stage || !rows.length) return;
+
+  const images = rows.map((row) => {
+    const source = row.querySelector(".project-card__img");
+    const img = document.createElement("img");
+    img.className = "work-stage__img";
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    if (source && source.getAttribute("src")) img.src = source.getAttribute("src");
+    stage.appendChild(img);
+    return img;
+  });
+
+  let active = -1;
+  function setActive(i) {
+    if (i === active || i < 0) return;
+    active = i;
+    images.forEach((img, k) => img.classList.toggle("is-active", k === i));
+  }
+  setActive(0);
+
+  const isMobile = window.matchMedia("(max-width: 899px)").matches;
+  if (!isMobile && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(rows.indexOf(entry.target));
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+    rows.forEach((row) => io.observe(row));
+  }
+
+  rows.forEach((row, i) => {
+    row.addEventListener("mouseenter", () => setActive(i));
+    row.addEventListener("focusin", () => setActive(i));
+  });
+
+  if (isMobile || prefersReducedMotion) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  stage.addEventListener("mousemove", (e) => {
+    const r = stage.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    stage.style.setProperty("--rx", `${(-ny * 6).toFixed(2)}deg`);
+    stage.style.setProperty("--ry", `${(nx * 8).toFixed(2)}deg`);
+  }, { passive: true });
+
+  stage.addEventListener("mouseleave", () => {
+    stage.style.setProperty("--rx", "0deg");
+    stage.style.setProperty("--ry", "0deg");
+  });
 }
 
 /**
@@ -307,7 +373,12 @@ function setupChatStory(prefersReducedMotion) {
 
   resetChat();
 
-  const master = gsap.timeline({ repeat: -1, repeatDelay: 2.4, paused: true });
+  const master = gsap.timeline({
+    repeat: -1,
+    repeatDelay: 3.5,
+    paused: true,
+    onRepeat: resetChat
+  });
 
   items.forEach((item) => {
     if (item.classList.contains("chat-day")) {
@@ -327,7 +398,7 @@ function setupChatStory(prefersReducedMotion) {
       });
       Array.from(text).forEach((ch) => {
         master.call(() => { composer.textContent += ch; });
-        master.to({}, { duration: 0.022 });
+        master.to({}, { duration: 0.016 });
       });
       master.call(() => composer.classList.remove("is-typing"));
       master.to({}, { duration: 0.4 });
@@ -360,13 +431,13 @@ function setupChatStory(prefersReducedMotion) {
 
   master.to({}, { duration: 1.6 });
 
-  // debug hook
-  window.__chatStory = master;
+  let inView = false;
 
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          inView = entry.isIntersecting;
           if (entry.isIntersecting) master.play();
           else if (entry.intersectionRatio === 0) master.pause();
         });
@@ -375,8 +446,15 @@ function setupChatStory(prefersReducedMotion) {
     );
     io.observe(app);
   } else {
+    inView = true;
     master.play();
   }
+
+  // Hovering pauses the story so the whole thread can be read and scrolled.
+  app.addEventListener("mouseenter", () => master.pause());
+  app.addEventListener("mouseleave", () => {
+    if (inView) master.play();
+  });
 }
 
 /**
@@ -445,7 +523,7 @@ function populateSiteContent() {
     if (metaStack) metaStack.textContent = [pData.year, pData.tools].filter(Boolean).join(" \u00B7 ");
     if (linkEl) {
       linkEl.href = `project.html?p=${pData.slug}`;
-      linkEl.innerHTML = `View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span>`;
+      linkEl.innerHTML = `<span class="glow-btn__inner">View project <span class="project-info__arrow" aria-hidden="true">&rarr;</span></span>`;
       linkEl.addEventListener("click", (e) => {
         e.preventDefault();
         playProjectEnter(pData.accent, e.clientX, e.clientY, () => {
@@ -566,7 +644,7 @@ function setupHeroInteractions(prefersReducedMotion) {
   introTl.fromTo(
     [subLeft, subRight],
     { opacity: 0, y: 16 },
-    { opacity: 0.8, y: 0, duration: 0.7, stagger: 0.1 },
+    { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 },
     "-=0.5"
   );
 
