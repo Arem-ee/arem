@@ -207,6 +207,7 @@ function initLandingApp(prefersReducedMotion) {
   setupProjectEntrance(prefersReducedMotion);
   setupStatementEntrance(prefersReducedMotion);
   setupChatStory(prefersReducedMotion);
+  setupFooterDots(prefersReducedMotion);
   initContactForm(prefersReducedMotion);
   setupSmoothScroll();
   setupProjectTransitions(prefersReducedMotion);
@@ -1208,6 +1209,247 @@ async function submitForm(data) {
     }
     throw new Error(message);
   }
+}
+
+/**
+ * Footer particle field: glowing dots that gather into developer symbols and
+ * morph between them. Targets are sampled from offscreen glyph renders; the
+ * dots follow them with a damped spring and are drawn additively.
+ */
+function setupFooterDots(prefersReducedMotion) {
+  const canvas = document.getElementById("footer-dots");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const SHAPES = ["Arem", "</>", "{ }", "$_", "git"];
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const MAX = 4200;
+  const MORPH_MS = 3600;
+  let W = 0;
+  let H = 0;
+  let shapeIndex = 0;
+  let nextAt = 0;
+  let inView = false;
+  let pointerX = 0;
+  let pointerY = 0;
+  let rotX = 0;
+  let rotY = 0;
+  const particles = [];
+  let motes = [];
+
+  function buildMotes() {
+    motes = [];
+    const n = Math.round(Math.min(420, (W * H) / 2600));
+    for (let i = 0; i < n; i++) {
+      motes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        z: 0.15 + Math.random() * 0.85,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function size() {
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildMotes();
+  }
+
+  function sample(text) {
+    const off = document.createElement("canvas");
+    off.width = Math.max(1, Math.floor(W));
+    off.height = Math.max(1, Math.floor(H));
+    const o = off.getContext("2d");
+    const isWord = text.length > 3;
+    const fontSize = isWord ? Math.min(H * 0.26, W * 0.17) : Math.min(H * 0.24, W * 0.16);
+    o.font = isWord
+      ? 'italic 600 ' + fontSize + 'px Georgia, "Times New Roman", serif'
+      : '600 ' + fontSize + 'px -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif';
+    o.textAlign = "center";
+    o.textBaseline = "middle";
+    o.fillStyle = "#fff";
+    o.fillText(text, W / 2, H * 0.45);
+    const data = o.getImageData(0, 0, off.width, off.height).data;
+    const pts = [];
+    const stride = SHAPES[shapeIndex].length > 3 ? 2 : 3;
+    for (let y = 0; y < off.height; y += stride) {
+      for (let x = 0; x < off.width; x += stride) {
+        if (data[(y * off.width + x) * 4 + 3] > 128) pts.push([x, y]);
+      }
+    }
+    return pts;
+  }
+
+  function assign(initial) {
+    const pts = sample(SHAPES[shapeIndex]);
+    for (let i = pts.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pts[i];
+      pts[i] = pts[j];
+      pts[j] = tmp;
+    }
+    const n = Math.min(pts.length, MAX);
+    while (particles.length < n) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        z: 0,
+        vx: 0,
+        vy: 0,
+        vz: 0,
+        tx: 0,
+        ty: 0,
+        tz: 0,
+        s: 0.55 + Math.random() * 1.15,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+    particles.length = n;
+    for (let i = 0; i < n; i++) {
+      const p = particles[i];
+      p.tx = pts[i][0];
+      p.ty = pts[i][1];
+      // Volumetric depth: spread targets around a mid plane
+      p.tz = (Math.random() - 0.5) * 260;
+      if (initial) {
+        p.x = p.tx;
+        p.y = p.ty;
+        p.z = p.tz;
+      }
+    }
+  }
+
+  const sprite = (() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 16;
+    const g = c.getContext("2d");
+    const grd = g.createRadialGradient(8, 8, 0, 8, 8, 8);
+    grd.addColorStop(0, "rgba(255,255,255,1)");
+    grd.addColorStop(0.42, "rgba(248, 242, 255, 0.98)");
+    grd.addColorStop(0.62, "rgba(226, 210, 248, 0.5)");
+    grd.addColorStop(1, "rgba(160, 130, 200, 0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 16, 16);
+    return c;
+  })();
+
+  function drawStill() {
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = "#bfb3e6";
+    motes.forEach((m) => {
+      const size = 1 + m.z * 2;
+      ctx.globalAlpha = 0.05 + m.z * 0.32;
+      ctx.fillRect(m.x, m.y, size, size);
+    });
+    ctx.fillStyle = "#e2d8ff";
+    ctx.globalAlpha = 0.8;
+    particles.forEach((p) => {
+      const depth = 1 - Math.min(1, Math.abs(p.z) / 160) * 0.5;
+      const s = (1.1 + p.s * 1.5) * depth;
+      ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+    });
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function frame(now) {
+    if (!inView) return;
+    if (!nextAt) nextAt = now + MORPH_MS;
+    if (now > nextAt) {
+      shapeIndex = (shapeIndex + 1) % SHAPES.length;
+      assign(false);
+      nextAt = now + MORPH_MS;
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    const t = now * 0.0006;
+
+    // Deep field: dust at different depths drifts with parallax.
+    // Near motes are large and soft (bokeh), far ones small and crisp.
+    for (let i = 0; i < motes.length; i++) {
+      const m = motes[i];
+      const px = pointerX * 70 * m.z;
+      const py = pointerY * 46 * m.z;
+      const dx = Math.sin(t * 0.35 + m.phase) * 7 * m.z;
+      const dy = Math.cos(t * 0.28 + m.phase * 1.7) * 5 * m.z;
+      const mx = (((m.x + px + dx) % W) + W) % W;
+      const my = (((m.y + py + dy) % H) + H) % H;
+      const size = 1 + m.z * 2;
+      ctx.globalAlpha = (0.05 + m.z * 0.32) * (0.75 + 0.25 * Math.sin(t + m.phase));
+      ctx.fillStyle = "#bfb3e6";
+      ctx.fillRect(mx, my, size, size);
+    }
+
+    // The sign stays legible: the dots settle onto the glyph, no rotation.
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.vx += (p.tx - p.x) * 0.012;
+      p.vy += (p.ty - p.y) * 0.012;
+      p.vx *= 0.9;
+      p.vy *= 0.9;
+      p.x += p.vx + Math.sin(t + p.phase) * 0.15;
+      p.y += p.vy + Math.cos(t * 1.3 + p.phase) * 0.15;
+      // Halftone weight: small dots at the rim, fuller dots inside the form
+      const depth = 1 - Math.min(1, Math.abs(p.z) / 160) * 0.5;
+      const s = (1.1 + p.s * 1.5) * depth;
+      ctx.globalAlpha = 0.72 + 0.22 * Math.sin(t * 2 + p.phase);
+      ctx.fillStyle = "#e2d8ff";
+      ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    requestAnimationFrame(frame);
+  }
+
+  size();
+  assign(true);
+
+  const host = canvas.closest(".site-footer") || canvas;
+  host.addEventListener("pointermove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    pointerX = (e.clientX - r.left) / r.width - 0.5;
+    pointerY = (e.clientY - r.top) / r.height - 0.5;
+  }, { passive: true });
+  host.addEventListener("pointerleave", () => {
+    pointerX = 0;
+    pointerY = 0;
+  });
+
+  if (prefersReducedMotion) {
+    drawStill();
+    return;
+  }
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          inView = entry.isIntersecting;
+          if (inView) {
+            nextAt = 0;
+            requestAnimationFrame(frame);
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(canvas);
+  } else {
+    inView = true;
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("resize", () => {
+    size();
+    assign(true);
+    if (prefersReducedMotion) drawStill();
+  }, { passive: true });
 }
 
 /**

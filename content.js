@@ -31,7 +31,7 @@ window.SITE = {
   },
 
   footer: {
-    description: "Working remotely, open to the right project. The form above is the fastest way to reach me.",
+    description: "Working remotely. Open to the right project.",
     pages: [
       { label: "Work", href: "index.html#work" },
       { label: "About", href: "index.html#statement" },

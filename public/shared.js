@@ -279,7 +279,7 @@ function buildFooter(container) {
         <p class="footer-sentence">${footerDesc}</p>
         <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work &middot; <span data-clock>--:--:--</span> local</p>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Footer">
         <div class="footer-nav-col">
           <h3 class="footer-nav-title">Pages</h3>
           <ul class="footer-link-list" id="footer-pages-list">${pagesHtml}</ul>
@@ -292,7 +292,7 @@ function buildFooter(container) {
           <h3 class="footer-nav-title">Social</h3>
           <ul class="footer-link-list" id="footer-social-list">${socialHtml}</ul>
         </div>
-      </div>
+      </nav>
       <div class="footer-meta">
         <p class="footer-copyright" id="copyright-text">&copy; <span id="copyright-year">${currentYear}</span> ${copyrightText}</p>
         <a href="#hero" class="footer-back-top" id="back-to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
