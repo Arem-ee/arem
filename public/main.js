@@ -520,6 +520,32 @@ function populateSiteContent() {
 
     if (titleEl) titleEl.textContent = pData.title;
     if (descEl) descEl.textContent = pData.cardSummary || pData.summary;
+
+    const infoEl = row.querySelector(".project-info");
+    let outcomeEl = row.querySelector(".project-info__outcome");
+    if (!outcomeEl && infoEl && linkEl) {
+      outcomeEl = document.createElement("p");
+      outcomeEl.className = "project-info__outcome";
+      infoEl.insertBefore(outcomeEl, linkEl);
+    }
+    if (outcomeEl) {
+      outcomeEl.textContent = pData.outcomeLine || "";
+      outcomeEl.hidden = !pData.outcomeLine;
+    }
+
+    let liveEl = row.querySelector(".project-info__live");
+    if (!liveEl && pData.liveUrl && infoEl && linkEl) {
+      liveEl = document.createElement("a");
+      liveEl.className = "project-info__live";
+      liveEl.target = "_blank";
+      liveEl.rel = "noopener noreferrer";
+      liveEl.textContent = "Live site \u2197";
+      infoEl.insertBefore(liveEl, linkEl);
+    }
+    if (liveEl) {
+      liveEl.hidden = !pData.liveUrl;
+      if (pData.liveUrl) liveEl.href = pData.liveUrl;
+    }
     if (metaIndex) metaIndex.textContent = String(idx + 1).padStart(2, "0");
     if (metaStack) metaStack.textContent = [pData.year, pData.tools].filter(Boolean).join(" \u00B7 ");
     if (linkEl) {

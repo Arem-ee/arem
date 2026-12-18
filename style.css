@@ -2099,6 +2099,177 @@ body:has(#footer-dots) .site-footer::after {
 }
 
 /* ==========================================================================
+   Proof strip: shipped numbers, right under the hero
+   ========================================================================== */
+
+.proof-strip {
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 44px 22px;
+}
+
+.proof-strip__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.proof-strip__items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.proof-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.proof-item b {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.proof-item span {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) {
+  .proof-item:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.proof-quote {
+  margin: 0;
+  text-align: center;
+}
+
+.proof-quote blockquote {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.proof-quote figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .proof-strip__items {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* ==========================================================================
+   Work groups: buyer intent headings inside the index
+   ========================================================================== */
+
+.work-group-head {
+  padding: 0 0 28px;
+  margin-top: 64px;
+}
+
+.work-group-head:first-child {
+  margin-top: 0;
+}
+
+.work-group-head__title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.work-group-head__note {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+.project-info__outcome {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+.project-info__live {
+  width: fit-content;
+  font-size: 0.9375rem;
+  color: #0066cc;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .project-info__live:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   Contact booking: Cal.com alongside the form
+   ========================================================================== */
+
+.contact-book {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-book__label {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.contact-book__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  min-height: 44px;
+  border-radius: 980px;
+  border: 1px solid var(--cobalt);
+  color: #0066cc;
+  background-color: transparent;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .contact-book__btn:hover {
+    background-color: var(--cobalt);
+    color: #fff;
+  }
+}
+
+/* ==========================================================================
    Reduced motion
    ========================================================================== */
 

@@ -153,7 +153,7 @@ function buildFooter(container) {
       <option value="option-4">Option Four</option>
     `;
 
-  // 1) Contact section with the paper-stack form — inserted before the footer
+  // 1) Contact section with the paper-stack form, inserted before the footer
   //    so the white card straddles the cream/black boundary like the home page.
   if (!document.getElementById("contact")) {
     const section = document.createElement("section");
@@ -161,8 +161,12 @@ function buildFooter(container) {
     section.id = "contact";
     section.innerHTML = `
       <div class="contact-heading">
-        <h2 class="contact-title">Let's build <em>something.</em></h2>
-        <p class="contact-sub">Tell me what you're working on and I'll get back to you.</p>
+        <h2 class="contact-title">Let's build <em>something</em></h2>
+        <p class="contact-sub">Tell me what you're working on and I'll get back to you</p>
+        <div class="contact-book">
+          <p class="contact-book__label">Prefer to talk it through first?</p>
+          <a class="contact-book__btn" href="https://cal.com/adesina-toromade-arem-4feawq/15min" target="_blank" rel="noopener noreferrer">Book a 15-min intro <span aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
       <div class="contact-inner">
         <div class="paper-stack" id="paper-stack">
@@ -232,8 +236,8 @@ function buildFooter(container) {
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <h3 class="success-title">Message received.</h3>
-          <p class="success-body">Thank you for reaching out. I will get back to you shortly.</p>
+          <h3 class="success-title">Message received</h3>
+          <p class="success-body">Thanks for reaching out, I'll get back to you shortly.</p>
         </div>
       </div>
     </div>
@@ -242,7 +246,7 @@ function buildFooter(container) {
     footerEl.parentNode.insertBefore(section, footerEl);
   }
 
-  // 2) Footer content — same structure and classes as the home page footer
+  // 2) Footer content, same structure and classes as the home page footer
   const pages = (SITE.footer && SITE.footer.pages) || [
     { label: "Work", href: "index.html#work" },
     { label: "Design", href: "/design.html" },
@@ -262,6 +266,7 @@ function buildFooter(container) {
     .map((s) => `<li><a href="${s.href}" class="footer-link" target="_blank" rel="noopener noreferrer">${s.label}</a></li>`)
     .join("");
   const projectsHtml = (SITE.projects || [])
+    .filter((p) => p.type !== "system-note")
     .slice(0, 6)
     .map((p) => `<li><a href="${withBase("project.html?p=" + p.slug)}" class="footer-link">${p.title}</a></li>`)
     .join("");
@@ -277,7 +282,7 @@ function buildFooter(container) {
       <div class="footer-brand">
         <span class="footer-logo"><img src="${base}assets/logo.svg" alt="" class="footer-logo-mark" width="24" height="24"><span class="footer-logo-text">${brandName}</span></span>
         <p class="footer-sentence">${footerDesc}</p>
-        <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Available for select work &middot; <span data-clock>--:--:--</span> local</p>
+        <p class="footer-status"><span class="footer-status__dot" aria-hidden="true"></span>Open for Q1 select contracts &middot; <span data-clock>--:--:--</span> local</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <div class="footer-nav-col">

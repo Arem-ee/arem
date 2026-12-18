@@ -4,8 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <title>Case study — Arem</title>
-  <meta name="description" content="Selected project case study.">
+  <title>Case study: Arem</title>
+  <meta name="description" id="meta-description" content="Selected project case studies: the problem, the system behind it, and what changed.">
+  <link rel="canonical" id="meta-canonical" href="https://arem.is-a.dev/project.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Arem">
+  <meta property="og:url" id="og-url" content="https://arem.is-a.dev/project.html">
+  <meta property="og:title" id="og-title" content="Case study: Arem">
+  <meta property="og:description" id="og-description" content="Selected project case studies: the problem, the system behind it, and what changed.">
+  <meta property="og:image" id="og-image" content="https://arem.is-a.dev/assets/character.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" id="twitter-title" content="Case study: Arem">
+  <meta name="twitter:description" id="twitter-description" content="Selected project case studies: the problem, the system behind it, and what changed.">
+  <meta name="twitter:image" id="twitter-image" content="https://arem.is-a.dev/assets/character.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -19,17 +30,25 @@
     .splash-ghost { opacity: 0.16; }
 
     .cs { --cs-accent: #0a0a0a; --cs-tint: #ece5da; --cs-fg: #0a0a0a; --cs-border: #e3ded2; --cs-muted: #5c574c; font-family: var(--font-body); color: var(--ink); background: var(--bg); }
-    .cs-hero { background: var(--bg); color: var(--ink); padding: 132px clamp(20px, 5vw, 48px) clamp(36px, 5vw, 56px); text-align: center; }
-    .cs-hero-inner { max-width: 980px; margin: 0 auto; }
+    .cs-hero { background: var(--bg); color: var(--ink); padding: 124px clamp(20px, 5vw, 48px) 8px; text-align: left; }
+    .cs-hero-inner { max-width: var(--max-width, 1080px); margin: 0 auto; }
     .cs-hero .cs-eyebrow { color: var(--ink-soft); }
     .cs-hero .cs-eyebrow::before { background: var(--cs-accent, var(--ink)); }
-    .cs-hero .cs-title { color: var(--ink); margin-bottom: 12px; }
+    .cs-hero .cs-title { color: var(--ink); margin-bottom: 16px; }
     .cs-hero .cs-sub { color: var(--ink-soft); margin-bottom: 0; }
     .cs-wrap { max-width: var(--max-width, 1080px); margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(20px, 5vw, 48px) 120px; }
-    .cs-eyebrow { font-family: var(--font-body); font-size: 0.875rem; letter-spacing: 0; text-transform: none; color: var(--ink-soft); opacity: 1; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .cs-eyebrow { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); opacity: 1; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
     .cs-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cs-accent, var(--ink)); }
-    .cs-title { font-family: var(--font-heading); font-stretch: normal; font-weight: 600; font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: 1.02; letter-spacing: -0.04em; text-transform: none; margin: 16px 0 12px; }
-    .cs-sub { color: var(--ink-soft); font-family: var(--font-body); font-size: 1.3125rem; letter-spacing: -0.01em; text-transform: none; margin: 0 0 0; }
+    .cs-title { font-family: var(--font-heading); font-stretch: normal; font-weight: 600; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em; text-transform: none; margin: 18px 0 16px; text-align: left; }
+    .cs-sub { color: var(--ink-soft); font-family: var(--font-body); font-size: 1.1875rem; line-height: 1.55; letter-spacing: -0.01em; text-transform: none; margin: 0; max-width: 620px; text-align: left; }
+    .cs-hero-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .cs-hero-index { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ink-soft); white-space: nowrap; }
+    .cs-facts { display: grid; grid-template-columns: 1.4fr 0.6fr 1.2fr; gap: 32px; margin: 30px 0 0; padding-top: 20px; border-top: 1px solid var(--line); max-width: 860px; }
+    .cs-facts dt { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+    .cs-facts dd { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
+    @media (max-width: 720px) {
+      .cs-facts { grid-template-columns: 1fr; gap: 18px; }
+    }
     .cs-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-bottom: 44px; }
     .cs-chip { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; padding: 0; border: none; border-radius: 0; background: transparent; color: var(--ink-soft); }
     .cs-chip + .cs-chip::before { content: "\00B7"; margin: 0 10px; color: var(--ink-soft); }
@@ -39,16 +58,54 @@
     .cs-cap { display: flex; gap: 8px; font-family: var(--font-body); font-size: 0.75rem; color: var(--ink-soft); opacity: 1; letter-spacing: 0; text-transform: none; margin: 12px 2px 0; }
     .cs-cap b { color: var(--ink); opacity: 1; font-weight: 500; }
     .cs-lede { font-size: 1.3125rem; line-height: 1.5; margin: 44px auto 0; max-width: 780px; color: var(--ink); text-align: center; }
-    .cs-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 32px 0 8px; border: none; }
-    .cs-metric { border: none; padding: 24px 20px; background: var(--bg-soft); border-radius: 18px; }
-    .cs-metric:last-child { border-right: none; }
-    .cs-metric b { display: block; font-family: var(--font-heading); font-stretch: normal; font-size: 1.75rem; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
-    .cs-metric span { font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0; text-transform: none; color: var(--ink-soft); opacity: 1; }
+    .cs-metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin: 40px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .cs-metric { display: flex; flex-direction: column; padding: 26px 24px; border-right: 1px solid var(--line); }
+    .cs-metric:first-child { padding-left: 0; }
+    .cs-metric:last-child { border-right: none; padding-right: 0; }
+    .cs-metric b { display: block; font-family: var(--font-heading); font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .cs-metric--word b { font-size: 1.375rem; padding-top: 0.55em; letter-spacing: -0.02em; }
+    .cs-metric span { display: block; margin-top: auto; padding-top: 10px; font-family: var(--font-body); font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); }
+    @media (max-width: 899px) {
+      .cs-metrics { grid-template-columns: repeat(2, 1fr); }
+      .cs-metric { border-right: none; padding: 22px 16px 22px 0; }
+      .cs-metric:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+      .cs-metric:nth-child(n+3) { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 520px) {
+      .cs-metrics { grid-template-columns: 1fr; }
+      .cs-metric { border-left: none; padding: 20px 0; }
+      .cs-metric + .cs-metric { border-top: 1px solid var(--line); }
+    }
     .cs-section { margin-top: 72px; }
     .cs-sec-head { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; margin-bottom: 20px; }
     .cs-sec-num { font-family: var(--font-body); font-size: 0.8125rem; color: var(--ink-soft); font-weight: 400; letter-spacing: 0; }
     .cs-sec-title { font-family: var(--font-heading); font-stretch: normal; font-size: 1.5rem; font-weight: 600; text-transform: none; margin: 0; letter-spacing: -0.02em; }
     .cs-section p { line-height: 1.65; margin: 0 0 1rem; max-width: 760px; }
+    .cs-points { list-style: none; margin: 18px 0 8px; padding: 0; max-width: 760px; }
+    .cs-points li { position: relative; line-height: 1.6; margin: 0 0 12px; padding-left: 26px; }
+    .cs-points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--cs-accent, var(--ink)); }
+    .cs-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 4px; }
+    .cs-links a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; min-height: 44px; border-radius: 980px; font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 0.2s ease; }
+    .cs-links .cs-live { background: var(--cobalt); color: #fff; }
+    .cs-links .cs-live:hover { background: #0077ed; }
+    .cs-book { margin-top: 28px; background: var(--bg-soft); border-radius: 18px; padding: 26px 28px; max-width: 760px; }
+    .cs-book h3 { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .cs-book p { margin: 0 0 16px; color: var(--ink-soft); }
+    .cs-book a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; min-height: 44px; border-radius: 980px; background: var(--cobalt); color: #fff; font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 0.2s ease; }
+    .cs-book a:hover { background: #0077ed; }
+    /* 3D pipeline render (system-note case studies) */ .cs-figure--3d img { aspect-ratio: auto; } /* Sticky case-study tabs: Problem / System / Outcome, tracked while scrolling */
+    .cs-tabs { position: sticky; top: 101px; z-index: 90; margin: 48px 0 8px; padding: 6px; display: flex; gap: 4px; width: fit-content; max-width: 100%; background: rgba(255, 255, 255, 0.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border: 1px solid var(--line); border-radius: 980px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06); }
+    .cs-tab { display: inline-flex; align-items: center; gap: 7px; padding: 7px 16px; min-height: 36px; border-radius: 980px; font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease, color 0.2s ease; }
+    .cs-tab-num { font-size: 0.6875rem; font-weight: 600; }
+    .cs-tab:hover { color: var(--ink); }
+    .cs-tab.is-active { background: var(--ink); color: #fff; }
+    .cs-tabs + .cs-section { margin-top: 44px; }
+    .cs-section { scroll-margin-top: 168px; }
+    @media (max-width: 720px) {
+      .cs-tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .cs-tabs::-webkit-scrollbar { display: none; }
+      .cs-tab { padding: 7px 12px; }
+    }
     .cs-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 28px 0 6px; }
     .cs-gate-zone { position: relative; height: 240vh; }
     .cs-gate-stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; align-items: center; justify-content: center; background: var(--gate-bg, transparent); }
@@ -58,18 +115,18 @@
     .cs-gate-progress span { display: block; width: 0%; height: 100%; background: #fff; }
     #cs-transition { position: fixed; inset: 0; z-index: 9998; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
     #cs-transition.is-on { opacity: 1; pointer-events: auto; }
-    .cs-gate-veil { position: absolute; inset: 0; opacity: 0.5; background: linear-gradient(to top, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.25) 45%, rgba(10, 10, 10, 0.05) 70%); }
+    .cs-gate-veil { position: absolute; inset: 0; opacity: 0.62; background: linear-gradient(to top, rgba(8, 8, 10, 0.9) 0%, rgba(8, 8, 10, 0.5) 45%, rgba(8, 8, 10, 0.15) 75%); }
     .cs-gate-copy { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(20px, 4vw, 40px); display: block; }
-    .cs-gate-k { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: #fff; opacity: 0.85; }
+    .cs-gate-k { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: #fff; }
     .cs-gate-t { font-family: var(--font-heading); font-stretch: normal; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 600; text-transform: none; letter-spacing: -0.02em; display: block; margin: 6px 0 4px; }
-    .cs-gate-h { font-family: var(--font-body); font-size: 0.875rem; color: rgba(255, 255, 255, 0.75); display: block; }
+    .cs-gate-h { font-family: var(--font-body); font-size: 0.875rem; color: rgba(255, 255, 255, 0.88); display: block; }
     .cs-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; font-family: var(--font-body); font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
     .cs-foot a { color: #0066cc; text-decoration: none; border-bottom: none; padding-bottom: 0; }
     .cs-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
     @media (max-width: 720px) {
-      .cs-hero { padding-top: 128px; }
+      .cs-hero { padding-top: 112px; }
       .cs-duo { grid-template-columns: 1fr; }
       .cs-section { margin-top: 56px; }
       .cs-foot { flex-direction: column; }
@@ -129,7 +186,28 @@
       var next = index < projects.length - 1 ? projects[index + 1] : null;
       var num = pad(index + 1);
       var total = pad(projects.length);
-      document.title = p.title + ": Case study: Arem";
+      document.title = p.title + " case study: Arem";
+
+      (function applyMeta() {
+        var desc = p.metaDescription || p.summary || "";
+        var url = "https://arem.is-a.dev/project.html?p=" + encodeURIComponent(p.slug || slug);
+        var imgSrc = p.showcaseImage || p.image || "assets/character.png";
+        var img = /^https?:\/\//.test(imgSrc) ? imgSrc : "https://arem.is-a.dev/" + String(imgSrc).replace(/^\.\//, "");
+        var title = p.title + " case study: Arem";
+        function setId(id, attr, val) {
+          var el = document.getElementById(id);
+          if (el && val) el.setAttribute(attr, val);
+        }
+        setId("meta-description", "content", desc);
+        setId("meta-canonical", "href", url);
+        setId("og-url", "content", url);
+        setId("og-title", "content", title);
+        setId("og-description", "content", desc);
+        setId("og-image", "content", img);
+        setId("twitter-title", "content", title);
+        setId("twitter-description", "content", desc);
+        setId("twitter-image", "content", img);
+      })();
 
       function webp(src) {
         return String(src || "").replace(/\.(png|jpe?g)(\?.*)?$/i, ".webp");
@@ -163,10 +241,30 @@
       }
       function rgbStr(rgb, alpha) { return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + alpha + ")"; }
 
-      var chipHtml = p.tools ? p.tools.split(",").map(function (t) { return '<span class="cs-chip">' + esc(t.trim()) + '</span>'; }).join("") : "";
       var metricHtml = (p.metrics || []).map(function (m) {
-        return '<div class="cs-metric"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>';
+        var wordCls = /^\d/.test(String(m.value).trim()) ? "" : " cs-metric--word";
+        return '<div class="cs-metric' + wordCls + '"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>';
       }).join("");
+      var pointsHtml = (p.systemPoints && p.systemPoints.length)
+        ? '<ul class="cs-points">' + p.systemPoints.map(function (pt) { return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>"
+        : "";
+      var liveHtml = p.liveUrl
+        ? '<div class="cs-links"><a class="cs-live" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">&#8599;</span></a></div>'
+        : "";
+      var bookCopy = p.group === "storefront"
+        ? "Need a storefront or brand site that sells as well as it looks? A 15-minute call is the fastest way to scope it, covering timeline, budget, and what done actually means"
+        : "Scoping a product, an AI workflow, or an automation pipeline? A 15-minute call is the fastest way to map it out, no pitch, just a plan";
+      var bookHtml =
+        '<div class="cs-book reveal"><h3>Building something similar?</h3><p>' + bookCopy + '</p>' +
+        '<a href="https://cal.com/adesina-toromade-arem-4feawq/15min" target="_blank" rel="noopener noreferrer">Book a 15-min intro <span aria-hidden="true">&rarr;</span></a></div>';
+      var tabsHtml =
+        '<nav class="cs-tabs" aria-label="Case study sections">' +
+          '<a class="cs-tab" href="#cs-problem" data-tab="cs-problem"><span class="cs-tab-num">01</span>Problem</a>' +
+          '<a class="cs-tab" href="#cs-system" data-tab="cs-system"><span class="cs-tab-num">02</span>System</a>' +
+          '<a class="cs-tab" href="#cs-outcome" data-tab="cs-outcome"><span class="cs-tab-num">03</span>Outcome</a>' +
+        '</nav>';
+      var pipelineHtml =
+        '<figure class="cs-figure cs-figure--3d reveal"><img src="' + esc(p.showcaseImage || "assets/ai-workflow-3d.png") + '" alt="3D render of the AI workflow pipeline: four glossy nodes connected in sequence" loading="lazy" decoding="async"><figcaption class="cs-cap"><b>01</b> Pipeline, rendered in 3D: intake &#8594; model + tools &#8594; guardrails &#8594; act</figcaption></figure>';
 
       var gateHref, gateImg, gateLabel, gateTitle, gateEnter, gateHint;
       if (next) {
@@ -185,13 +283,15 @@
         gateHint = "Scroll to return →";
       }
       var gateAccent = next ? (next.accent || "#0a0a0a") : (p.accent || "#0a0a0a");
+      var gateBgRgb = mixRgb(hexToRgb(gateAccent), [10, 10, 12], 0.6);
       var gateFg = pickFg(hexToRgb(gateAccent));
-      var gateStyle = "--gate-bg:" + esc(gateAccent) + ";--gate-fg:" + rgbStr(gateFg, 1) + ";--gate-fg-soft:" + rgbStr(gateFg, 0.32);
+      var gateStyle = "--gate-bg:" + rgbStr(gateBgRgb, 1) + ";--gate-fg:" + rgbStr(gateFg, 1) + ";--gate-fg-soft:" + rgbStr(gateFg, 0.32);
+      var gateImgHtml = gateImg ? '<img src="' + esc(gateImg) + '" alt="" loading="lazy" decoding="async">' : '';
       var gateHtml =
         '<div class="cs-gate-zone" id="gate-zone" data-href="' + esc(gateHref) + '" data-enter="' + esc(gateEnter) + '" data-accent="' + esc(gateAccent) + '" style="' + gateStyle + '">' +
           '<div class="cs-gate-stage">' +
             '<a class="cs-gate" id="gate-card" href="' + esc(gateHref) + '">' +
-              '<img src="' + esc(gateImg) + '" alt="" loading="lazy" decoding="async">' +
+              gateImgHtml +
               '<span class="cs-gate-veil"></span>' +
               '<span class="cs-gate-copy"><span class="cs-gate-k">' + esc(gateLabel) + '</span>' +
               '<span class="cs-gate-t">' + esc(gateTitle) + '</span>' +
@@ -211,20 +311,26 @@
       root.innerHTML =
         '<div class="cs" style="' + csStyle + '">' +
           '<header class="cs-hero"><div class="cs-hero-inner">' +
-            '<a class="cs-eyebrow" href="index.html#work">All work: case study ' + num + " / " + total + '</a>' +
+            '<div class="cs-hero-top"><a class="cs-eyebrow" href="index.html#work">' + esc(p.groupLabel || "Case study") + '</a><span class="cs-hero-index">' + num + " / " + total + '</span></div>' +
             '<h1 class="cs-title">' + esc(p.title) + '</h1>' +
-            '<p class="cs-sub">' + [p.year, p.role].filter(Boolean).map(esc).join(" · ") + '</p>' +
+            '<p class="cs-sub">' + esc(p.outcomeLine || p.summary || "") + '</p>' +
+            '<dl class="cs-facts">' +
+              (p.role ? '<div><dt>Role</dt><dd>' + esc(p.role) + '</dd></div>' : '') +
+              (p.year ? '<div><dt>Year</dt><dd>' + esc(p.year) + '</dd></div>' : '') +
+              (p.tools ? '<div><dt>Stack</dt><dd>' + esc(p.tools) + '</dd></div>' : '') +
+            '</dl>' +
           '</div></header>' +
           '<div class="cs-wrap">' +
-            '<div class="cs-chips">' + chipHtml + '</div>' +
-            (p.showcaseImage ? showcase(p.showcaseImage, p.alt || p.title) : figure(p.overviewImage || p.image, p.alt || p.title, "01", "Overview")) +
             (metricHtml ? '<div class="cs-metrics reveal">' + metricHtml + '</div>' : '') +
+            (p.type === "system-note" ? pipelineHtml : (p.showcaseImage ? showcase(p.showcaseImage, p.alt || p.title) : figure(p.overviewImage || p.image, p.alt || p.title, "01", "Overview"))) +
             '<p class="cs-lede">' + esc(p.summary || "") + '</p>' +
-            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">01</span><h2 class="cs-sec-title">The problem</h2></div>' + paras(p.problem) + '</section>' +
-            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">02</span><h2 class="cs-sec-title">What I built</h2></div>' + paras(p.process) +
-              (p.showcaseImage ? '' : '<div class="cs-duo">' +               figure(p.processImage1 || p.image, (p.alt || p.title) + ": process", "02", "Process") + figure(p.processImage2 || p.image, (p.alt || p.title) + ": process", "03", "Process") + '</div>') + '</section>' +
-            '<section class="cs-section reveal"><div class="cs-sec-head"><span class="cs-sec-num">03</span><h2 class="cs-sec-title">What changed</h2></div><p>' + esc(p.result || "") + '</p>' +
-              (p.showcaseImage ? '' : figure(p.resultImage || p.image, (p.alt || p.title) + ": shipped", "04", "Shipped")) + '</section>' +
+            tabsHtml +
+            '<section class="cs-section reveal" id="cs-problem"><div class="cs-sec-head"><span class="cs-sec-num">01</span><h2 class="cs-sec-title">Problem</h2></div>' + paras(p.problem) + '</section>' +
+            '<section class="cs-section reveal" id="cs-system"><div class="cs-sec-head"><span class="cs-sec-num">02</span><h2 class="cs-sec-title">System</h2></div>' + paras(p.process) + pointsHtml +
+              ((p.showcaseImage || p.type === "system-note") ? '' : '<div class="cs-duo">' +               figure(p.processImage1 || p.image, (p.alt || p.title) + ": process", "02", "Process") + figure(p.processImage2 || p.image, (p.alt || p.title) + ": process", "03", "Process") + '</div>') + '</section>' +
+            '<section class="cs-section reveal" id="cs-outcome"><div class="cs-sec-head"><span class="cs-sec-num">03</span><h2 class="cs-sec-title">Outcome</h2></div><p>' + esc(p.result || "") + '</p>' + liveHtml +
+              ((p.showcaseImage || p.type === "system-note") ? '' : figure(p.resultImage || p.image, (p.alt || p.title) + ": shipped", "04", "Shipped")) + '</section>' +
+            bookHtml +
             '<div class="cs-foot"><a href="index.html#work">← All work</a>' + (prev ? '<a href="project.html?p=' + esc(prev.slug) + '">← ' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a href="project.html?p=' + esc(next.slug) + '">' + esc(next.title) + ' →</a>' : '<span></span>') + '</div>' +
           '</div>' +
           gateHtml +
@@ -242,6 +348,62 @@
         }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
         for (var m = 0; m < items.length; m++) { io.observe(items[m]); }
       }
+    })();
+
+    (function () {
+      // Case-study tabs: click to jump, scroll-spy tracks both scroll directions.
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".cs-tab"));
+      var sections = ["cs-problem", "cs-system", "cs-outcome"]
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+      if (!tabs.length || !sections.length) return;
+
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Stick the bar just below the real header height, and offset section
+      // landings (scroll-margin) by header + bar, on both viewport sizes.
+      var header = document.querySelector(".site-header");
+      var tabsBar = document.querySelector(".cs-tabs");
+      function placeTabs() {
+        var headerH = header ? header.getBoundingClientRect().height : 48;
+        var top = Math.round(headerH + 12);
+        if (tabsBar) tabsBar.style.top = top + "px";
+        var offset = top + (tabsBar ? tabsBar.getBoundingClientRect().height : 48) + 16;
+        sections.forEach(function (s) { s.style.scrollMarginTop = offset + "px"; });
+      }
+      placeTabs();
+      window.addEventListener("resize", placeTabs);
+
+      function setActive(id) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute("data-tab") === id;
+          t.classList.toggle("is-active", on);
+          if (on) t.setAttribute("aria-current", "true");
+          else t.removeAttribute("aria-current");
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function (e) {
+          var target = document.getElementById(t.getAttribute("data-tab"));
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", "#" + target.id);
+          }
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) setActive(en.target.id);
+          });
+        }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+        sections.forEach(function (s) { spy.observe(s); });
+      }
+      setActive(sections[0].id);
     })();
 
     (function () {
@@ -285,7 +447,7 @@
         var scale = 1 + (maxScale - 1) * eased;
         card.style.transform = "scale(" + scale.toFixed(4) + ")";
         card.style.borderRadius = (18 * (1 - p)).toFixed(2) + "px";
-        if (veil) veil.style.opacity = (0.5 + 0.38 * p).toFixed(3);
+        if (veil) veil.style.opacity = (0.62 + 0.3 * p).toFixed(3);
         if (bar) bar.style.width = (p * 100).toFixed(1) + "%";
         if (hint) {
           var label = p < 0.5 ? hintScroll : (p < 0.9 ? "Keep going…" : enterLabel);
