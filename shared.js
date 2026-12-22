@@ -267,7 +267,7 @@ function buildFooter(container) {
     .join("");
   const projectsHtml = (SITE.projects || [])
     .filter((p) => p.type !== "system-note")
-    .slice(0, 6)
+    .slice(0, 7)
     .map((p) => `<li><a href="${withBase("project.html?p=" + p.slug)}" class="footer-link">${p.title}</a></li>`)
     .join("");
 

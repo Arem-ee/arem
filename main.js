@@ -206,7 +206,6 @@ function initLandingApp(prefersReducedMotion) {
   setupHeroInteractions(prefersReducedMotion);
   setupProjectEntrance(prefersReducedMotion);
   setupStatementEntrance(prefersReducedMotion);
-  setupChatStory(prefersReducedMotion);
   setupFooterDots(prefersReducedMotion);
   initContactForm(prefersReducedMotion);
   setupSmoothScroll();
@@ -230,7 +229,12 @@ function setupWorkIndex(prefersReducedMotion) {
     img.alt = "";
     img.loading = "lazy";
     img.decoding = "async";
-    if (source && source.getAttribute("src")) img.src = source.getAttribute("src");
+    if (source && source.getAttribute("src")) {
+      img.src = source.getAttribute("src");
+    } else {
+      const accent = (row.style.getPropertyValue("--card-accent") || "#0071e3").trim();
+      img.style.background = "linear-gradient(150deg," + accent + ",#0b0e14)";
+    }
     stage.appendChild(img);
     return img;
   });

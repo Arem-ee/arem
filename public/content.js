@@ -206,6 +206,45 @@ window.SITE = {
     },
     {
       id: 4,
+      slug: "dealenz",
+      title: "Dealenz",
+      group: "product",
+      groupLabel: "Product & Fullstack / AI Systems",
+      summary: "Dealenz is an AI-native contract platform where AI does the reviewing and drafting while your team keeps control of approvals, renewals, and the audit trail",
+      cardSummary: "AI contract platform, from intake and playbook-based review to approvals, renewals, and a full audit log",
+      outcomeLine: "Live at dealenz.site, going from signup to a reviewed contract in days instead of months",
+      metaDescription: "Dealenz case study: an AI-native contract platform that drafts and reviews from your own documents and playbooks, with approvals and renewals in one thread, live at dealenz.site",
+      liveUrl: "https://dealenz.site",
+      role: "Designed & built end to end",
+      year: "2026",
+      tools: "AI Review, Playbooks, Approvals, Integrations",
+      metrics: [
+        { value: "AI review", label: "findings checked against your own playbooks" },
+        { value: "Full audit log", label: "every finding, override, and approval on the record" },
+        { value: "Days", label: "to go live, not the usual 6 to 12 months" },
+        { value: "Live", label: "dealenz.site, started with a free trial" }
+      ],
+      world: "sage",
+      accent: "#0e7c86",
+      alt: "Dealenz AI contract platform",
+      problem: [
+        "Contract work usually lives across inboxes, shared drives, and whatever CLM the company bought years ago, so reviews stall, clauses slip past playbooks, and renewals sneak up on everyone.",
+        "Teams need AI that does the reading and flags against their own rules, while the actual decisions, approvals, and audit trail stay with their people."
+      ],
+      process: [
+        "Dealenz takes a contract from request to renewal in one thread, starting with intake that captures the owner, type, and counterparty, then AI review that checks every clause against your own playbooks and flags findings with sources.",
+        "Approvals route by value and risk, renewals and obligations surface before deadlines hit, and every finding, override, and approval lands in an append-only audit log, with integrations for Salesforce, DocuSign, Slack, Drive, Okta, and Snowflake."
+      ],
+      systemPoints: [
+        "AI review grounded in your documents and rules, so findings cite the exact clause and playbook section they came from",
+        "Role-based views for owners, legal, finance, sales, ops, and IT, so everyone sees what they need and nothing they do not",
+        "Append-only audit log covering every finding, override, approval, and unknown, exportable when it matters",
+        "Live in days, with sources connected, playbooks imported, and approval rules set in one short go-live checklist"
+      ],
+      result: "Live at dealenz.site with a free way in, one platform price per organization plus metered AI credits, and a first reviewed contract in minutes instead of the usual 6 to 12 month CLM rollout."
+    },
+    {
+      id: 5,
       slug: "project-three",
       title: "StyleArem",
       group: "storefront",
@@ -247,7 +286,7 @@ window.SITE = {
       result: "Lighthouse scores of 98 for performance and 100 across accessibility, best practices, and SEO, with six lifestyle categories, 40+ products with quick view and reviews, and a component-based design system ready for backend integration."
     },
     {
-      id: 5,
+      id: 6,
       slug: "project-four",
       title: "Oralcare",
       group: "storefront",
@@ -289,7 +328,7 @@ window.SITE = {
       result: "Lighthouse scores of 96 for performance and 100 across accessibility, best practices, and SEO, with four trust stats, four doctor profiles, and the four-step process all above the fold on mobile, plus a 12+ component library reusable for future clinic sites."
     },
     {
-      id: 6,
+      id: 7,
       slug: "project-five",
       title: "Buzz Kitchen",
       group: "storefront",
@@ -330,7 +369,7 @@ window.SITE = {
       result: "A 14-screen clickable prototype covering hero to value to social proof to CTA to form to success, with an 8-component design system, prototyped validation states, and a flow settled end to end in Figma."
     },
     {
-      id: 7,
+      id: 8,
       slug: "project-six",
       title: "Aurore",
       group: "storefront",

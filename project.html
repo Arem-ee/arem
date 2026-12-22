@@ -36,19 +36,15 @@
     .cs-hero .cs-eyebrow::before { background: var(--cs-accent, var(--ink)); }
     .cs-hero .cs-title { color: var(--ink); margin-bottom: 16px; }
     .cs-hero .cs-sub { color: var(--ink-soft); margin-bottom: 0; }
-    .cs-wrap { max-width: var(--max-width, 1080px); margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(20px, 5vw, 48px) 120px; }
+    .cs-wrap { max-width: var(--max-width, 1080px); margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(20px, 5vw, 48px) 56px; }
     .cs-eyebrow { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); opacity: 1; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
     .cs-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cs-accent, var(--ink)); }
     .cs-title { font-family: var(--font-heading); font-stretch: normal; font-weight: 600; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em; text-transform: none; margin: 18px 0 16px; text-align: left; }
     .cs-sub { color: var(--ink-soft); font-family: var(--font-body); font-size: 1.1875rem; line-height: 1.55; letter-spacing: -0.01em; text-transform: none; margin: 0; max-width: 620px; text-align: left; }
     .cs-hero-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
     .cs-hero-index { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ink-soft); white-space: nowrap; }
-    .cs-facts { display: grid; grid-template-columns: 1.4fr 0.6fr 1.2fr; gap: 32px; margin: 30px 0 0; padding-top: 20px; border-top: 1px solid var(--line); max-width: 860px; }
-    .cs-facts dt { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
-    .cs-facts dd { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
-    @media (max-width: 720px) {
-      .cs-facts { grid-template-columns: 1fr; gap: 18px; }
-    }
+    .cs-colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 40px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.6; color: var(--ink-soft); }
+    .cs-colophon span:last-child { text-align: right; margin-left: auto; }
     .cs-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-bottom: 44px; }
     .cs-chip { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; padding: 0; border: none; border-radius: 0; background: transparent; color: var(--ink-soft); }
     .cs-chip + .cs-chip::before { content: "\00B7"; margin: 0 10px; color: var(--ink-soft); }
@@ -58,24 +54,6 @@
     .cs-cap { display: flex; gap: 8px; font-family: var(--font-body); font-size: 0.75rem; color: var(--ink-soft); opacity: 1; letter-spacing: 0; text-transform: none; margin: 12px 2px 0; }
     .cs-cap b { color: var(--ink); opacity: 1; font-weight: 500; }
     .cs-lede { font-size: 1.3125rem; line-height: 1.5; margin: 44px auto 0; max-width: 780px; color: var(--ink); text-align: center; }
-    .cs-metrics { display: grid; grid-template-columns: repeat(4, 1fr); margin: 40px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .cs-metric { display: flex; flex-direction: column; padding: 26px 24px; border-right: 1px solid var(--line); }
-    .cs-metric:first-child { padding-left: 0; }
-    .cs-metric:last-child { border-right: none; padding-right: 0; }
-    .cs-metric b { display: block; font-family: var(--font-heading); font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .cs-metric--word b { font-size: 1.375rem; padding-top: 0.55em; letter-spacing: -0.02em; }
-    .cs-metric span { display: block; margin-top: auto; padding-top: 10px; font-family: var(--font-body); font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); }
-    @media (max-width: 899px) {
-      .cs-metrics { grid-template-columns: repeat(2, 1fr); }
-      .cs-metric { border-right: none; padding: 22px 16px 22px 0; }
-      .cs-metric:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
-      .cs-metric:nth-child(n+3) { border-top: 1px solid var(--line); }
-    }
-    @media (max-width: 520px) {
-      .cs-metrics { grid-template-columns: 1fr; }
-      .cs-metric { border-left: none; padding: 20px 0; }
-      .cs-metric + .cs-metric { border-top: 1px solid var(--line); }
-    }
     .cs-section { margin-top: 72px; }
     .cs-sec-head { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; margin-bottom: 20px; }
     .cs-sec-num { font-family: var(--font-body); font-size: 0.8125rem; color: var(--ink-soft); font-weight: 400; letter-spacing: 0; }
@@ -120,16 +98,23 @@
     .cs-gate-k { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: #fff; }
     .cs-gate-t { font-family: var(--font-heading); font-stretch: normal; font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 600; text-transform: none; letter-spacing: -0.02em; display: block; margin: 6px 0 4px; }
     .cs-gate-h { font-family: var(--font-body); font-size: 0.875rem; color: rgba(255, 255, 255, 0.88); display: block; }
-    .cs-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; font-family: var(--font-body); font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
-    .cs-foot a { color: #0066cc; text-decoration: none; border-bottom: none; padding-bottom: 0; }
+    .cs-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 16px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-family: var(--font-body); font-size: 0.9375rem; }
+    .cs-foot a { color: var(--ink); font-weight: 500; text-decoration: none; }
+    .cs-foot a:first-of-type { text-align: left; }
+    .cs-foot a:last-of-type { text-align: right; }
     .cs-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 560px) {
+      .cs-foot { grid-template-columns: 1fr; gap: 12px; }
+      .cs-foot a { text-align: left !important; }
+      .cs-colophon span:last-child { text-align: left; margin-left: 0; }
+    }
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.is-visible { opacity: 1; transform: none; }
     @media (max-width: 720px) {
       .cs-hero { padding-top: 112px; }
       .cs-duo { grid-template-columns: 1fr; }
       .cs-section { margin-top: 56px; }
-      .cs-foot { flex-direction: column; }
+      .cs-foot { gap: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -241,10 +226,6 @@
       }
       function rgbStr(rgb, alpha) { return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + alpha + ")"; }
 
-      var metricHtml = (p.metrics || []).map(function (m) {
-        var wordCls = /^\d/.test(String(m.value).trim()) ? "" : " cs-metric--word";
-        return '<div class="cs-metric' + wordCls + '"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>';
-      }).join("");
       var pointsHtml = (p.systemPoints && p.systemPoints.length)
         ? '<ul class="cs-points">' + p.systemPoints.map(function (pt) { return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>"
         : "";
@@ -287,10 +268,11 @@
       var gateFg = pickFg(hexToRgb(gateAccent));
       var gateStyle = "--gate-bg:" + rgbStr(gateBgRgb, 1) + ";--gate-fg:" + rgbStr(gateFg, 1) + ";--gate-fg-soft:" + rgbStr(gateFg, 0.32);
       var gateImgHtml = gateImg ? '<img src="' + esc(gateImg) + '" alt="" loading="lazy" decoding="async">' : '';
+      var gateCardStyle = gateImg ? '' : ' style="aspect-ratio:1350 / 767;background:linear-gradient(135deg,' + rgbStr(gateBgRgb, 1) + ',#0a2a52)"';
       var gateHtml =
         '<div class="cs-gate-zone" id="gate-zone" data-href="' + esc(gateHref) + '" data-enter="' + esc(gateEnter) + '" data-accent="' + esc(gateAccent) + '" style="' + gateStyle + '">' +
           '<div class="cs-gate-stage">' +
-            '<a class="cs-gate" id="gate-card" href="' + esc(gateHref) + '">' +
+            '<a class="cs-gate" id="gate-card" href="' + esc(gateHref) + '"' + gateCardStyle + '>' +
               gateImgHtml +
               '<span class="cs-gate-veil"></span>' +
               '<span class="cs-gate-copy"><span class="cs-gate-k">' + esc(gateLabel) + '</span>' +
@@ -314,24 +296,25 @@
             '<div class="cs-hero-top"><a class="cs-eyebrow" href="index.html#work">' + esc(p.groupLabel || "Case study") + '</a><span class="cs-hero-index">' + num + " / " + total + '</span></div>' +
             '<h1 class="cs-title">' + esc(p.title) + '</h1>' +
             '<p class="cs-sub">' + esc(p.outcomeLine || p.summary || "") + '</p>' +
-            '<dl class="cs-facts">' +
-              (p.role ? '<div><dt>Role</dt><dd>' + esc(p.role) + '</dd></div>' : '') +
-              (p.year ? '<div><dt>Year</dt><dd>' + esc(p.year) + '</dd></div>' : '') +
-              (p.tools ? '<div><dt>Stack</dt><dd>' + esc(p.tools) + '</dd></div>' : '') +
-            '</dl>' +
           '</div></header>' +
           '<div class="cs-wrap">' +
-            (metricHtml ? '<div class="cs-metrics reveal">' + metricHtml + '</div>' : '') +
-            (p.type === "system-note" ? pipelineHtml : (p.showcaseImage ? showcase(p.showcaseImage, p.alt || p.title) : figure(p.overviewImage || p.image, p.alt || p.title, "01", "Overview"))) +
+            (p.type === "system-note" ? pipelineHtml : (p.showcaseImage ? showcase(p.showcaseImage, p.alt || p.title) : ((p.overviewImage || p.image) ? figure(p.overviewImage || p.image, p.alt || p.title, "01", "Overview") : ''))) +
             '<p class="cs-lede">' + esc(p.summary || "") + '</p>' +
             tabsHtml +
             '<section class="cs-section reveal" id="cs-problem"><div class="cs-sec-head"><span class="cs-sec-num">01</span><h2 class="cs-sec-title">Problem</h2></div>' + paras(p.problem) + '</section>' +
             '<section class="cs-section reveal" id="cs-system"><div class="cs-sec-head"><span class="cs-sec-num">02</span><h2 class="cs-sec-title">System</h2></div>' + paras(p.process) + pointsHtml +
-              ((p.showcaseImage || p.type === "system-note") ? '' : '<div class="cs-duo">' +               figure(p.processImage1 || p.image, (p.alt || p.title) + ": process", "02", "Process") + figure(p.processImage2 || p.image, (p.alt || p.title) + ": process", "03", "Process") + '</div>') + '</section>' +
+              ((p.showcaseImage || p.type === "system-note" || !(p.processImage1 || p.processImage2)) ? '' : '<div class="cs-duo">' + ((p.processImage1 || p.image) ? figure(p.processImage1 || p.image, (p.alt || p.title) + ": process", "02", "Process") : '') + ((p.processImage2 || p.image) ? figure(p.processImage2 || p.image, (p.alt || p.title) + ": process", "03", "Process") : '') + '</div>') + '</section>' +
             '<section class="cs-section reveal" id="cs-outcome"><div class="cs-sec-head"><span class="cs-sec-num">03</span><h2 class="cs-sec-title">Outcome</h2></div><p>' + esc(p.result || "") + '</p>' + liveHtml +
-              ((p.showcaseImage || p.type === "system-note") ? '' : figure(p.resultImage || p.image, (p.alt || p.title) + ": shipped", "04", "Shipped")) + '</section>' +
+              ((p.showcaseImage || p.type === "system-note" || !(p.resultImage || p.image)) ? '' : figure(p.resultImage || p.image, (p.alt || p.title) + ": shipped", "04", "Shipped")) + '</section>' +
             bookHtml +
-            '<div class="cs-foot"><a href="index.html#work">← All work</a>' + (prev ? '<a href="project.html?p=' + esc(prev.slug) + '">← ' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a href="project.html?p=' + esc(next.slug) + '">' + esc(next.title) + ' →</a>' : '<span></span>') + '</div>' +
+            '<div class="cs-endnav">' +
+              '<p class="cs-colophon"><span>' + esc(p.year || "") + '</span><span>' + esc(p.tools || "") + '</span></p>' +
+              '<nav class="cs-foot" aria-label="Case study navigation">' +
+                (prev ? '<a href="project.html?p=' + esc(prev.slug) + '"><span aria-hidden="true">←</span> ' + esc(prev.title) + '</a>' : '<span></span>') +
+                '<a href="index.html#work">All work</a>' +
+                (next ? '<a href="project.html?p=' + esc(next.slug) + '">' + esc(next.title) + ' <span aria-hidden="true">→</span></a>' : '<span></span>') +
+              '</nav>' +
+            '</div>' +
           '</div>' +
           gateHtml +
         '</div>';
