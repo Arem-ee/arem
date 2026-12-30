@@ -162,7 +162,7 @@ function buildFooter(container) {
     section.innerHTML = `
       <div class="contact-heading">
         <h2 class="contact-title">Let's build <em>something.</em></h2>
-        <p class="contact-sub">Tell me what you're working on and I'll get back to you.</p>
+        <p class="contact-sub">Tell me what you're working on and I'll get back to you. Prefer email? <a href="mailto:arem.dehv@gmail.com">arem.dehv@gmail.com</a> &middot; <a href="mailto:arem.dehv@gmail.com?subject=Booking%20a%20project%20with%20Arem">Book a project</a></p>
       </div>
       <div class="contact-inner">
         <div class="paper-stack" id="paper-stack">
@@ -252,11 +252,13 @@ function buildFooter(container) {
   const social = (SITE.footer && SITE.footer.social) || [
     { label: "GitHub", href: "https://github.com/Arem-ee" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/toromadeabdulrahman" },
-    { label: "X", href: "https://x.com/Arem_ee" }
+    { label: "X (@Arem_ee)", href: "https://x.com/Arem_ee" },
+    { label: "AI Video", href: "https://arem-ai-creator.vercel.app/" },
+    { label: "arem.dehv@gmail.com", href: "mailto:arem.dehv@gmail.com" }
   ];
 
   const pagesHtml = pages
-    .map((p) => `<li><a href="${p.href.includes("#contact") ? "#contact" : withBase(p.href)}" class="footer-link">${p.label}</a></li>`)
+    .map((p) => `<li><a href="${/^https?:\/\//.test(p.href) ? p.href : p.href.includes("#contact") ? "#contact" : withBase(p.href)}" class="footer-link"${/^https?:\/\//.test(p.href) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${p.label}</a></li>`)
     .join("");
   const socialHtml = social
     .map((s) => `<li><a href="${s.href}" class="footer-link" target="_blank" rel="noopener noreferrer">${s.label}</a></li>`)
