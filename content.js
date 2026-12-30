@@ -14,6 +14,8 @@ window.SITE = {
   navigation: [
     { label: "Work", href: "index.html#work" },
     { label: "About", href: "index.html#statement" },
+    { label: "Services", href: "index.html#services" },
+    { label: "AI Video", href: "https://arem-ai-creator.vercel.app/" },
     { label: "Design", href: "/design.html" },
     { label: "Contact", href: "index.html#contact" }
   ],
@@ -21,13 +23,13 @@ window.SITE = {
   hero: {
     headlineLeft: "AREM",
     headlineRight: "",
-    subtextLeft: "I'm Arem, a fullstack developer and AI engineer. I build products end to end, from architecture to shipped code.",
+    subtextLeft: "I'm Arem (Toromade Abdulrahman), a fullstack developer and AI engineer. I build products end to end, from architecture to shipped code.",
     subtextRight: "Working remotely. Open to freelance and full-time roles."
   },
 
   remainingBody: {
     statement: "I build things that ship, and keep working after they do.",
-    paragraph: "I'm Toromade, a fullstack developer and AI engineer working remotely. I work across the entire product lifecycle: architecture, interface, deployment, and iteration, because the best builders stay around after launch. Propeida, my exam-prep platform, served 250+ active users in its first week. I've shipped Web3 hackathon projects, e-commerce storefronts, and full marketing sites, and the same principles hold across all of them: clarity over cleverness, speed over perfection, and the discipline to keep maintaining long after the excitement fades. If you need someone who treats your product like their own, from the first commit to the hundredth fix, I'm open to the right collaboration."
+    paragraph: "I'm Arem (Toromade Abdulrahman), a fullstack developer and AI engineer working remotely. I work across the entire product lifecycle: architecture, interface, deployment, and iteration, because the best builders stay around after launch. Propeida, my exam-prep platform, served 250+ active users in its first week. I've shipped Web3 hackathon projects, e-commerce storefronts, and full marketing sites, and the same principles hold across all of them: clarity over cleverness, speed over perfection, and the discipline to keep maintaining long after the excitement fades. If you need someone who treats your product like their own, from the first commit to the hundredth fix, I'm open to the right collaboration."
   },
 
   footer: {
@@ -35,18 +37,23 @@ window.SITE = {
     pages: [
       { label: "Work", href: "index.html#work" },
       { label: "About", href: "index.html#statement" },
+      { label: "Services & pricing", href: "index.html#services" },
       { label: "Design", href: "/design.html" },
       { label: "Contact", href: "index.html#contact" }
     ],
     social: [
       { label: "GitHub", href: "https://github.com/Arem-ee" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/toromadeabdulrahman" },
-      { label: "X", href: "https://x.com/Arem_ee" }
+      { label: "X (@Arem_ee)", href: "https://x.com/Arem_ee" },
+      { label: "AI Video", href: "https://arem-ai-creator.vercel.app/" },
+      { label: "arem.dehv@gmail.com", href: "mailto:arem.dehv@gmail.com" }
     ],
     copyrightName: "Arem. All rights reserved."
   },
 
   contact: {
+    email: "arem.dehv@gmail.com",
+    bookingHref: "mailto:arem.dehv@gmail.com?subject=Booking%20a%20project%20with%20Arem",
     options: [
       { value: "project", label: "A new project" },
       { value: "role", label: "A full-time role" },
