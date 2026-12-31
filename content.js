@@ -24,12 +24,12 @@ window.SITE = {
     headlineLeft: "AREM",
     headlineRight: "",
     subtextLeft: "I'm Arem (Toromade Abdulrahman), a fullstack developer and AI engineer. I build products end to end, from architecture to shipped code.",
-    subtextRight: "Working remotely. Open to freelance and full-time roles."
+    subtextRight: "Working remotely. Open to freelance web builds and AI commercial work."
   },
 
   remainingBody: {
-    statement: "I build things that ship, and keep working after they do.",
-    paragraph: "I'm Arem (Toromade Abdulrahman), a fullstack developer and AI engineer working remotely. I work across the entire product lifecycle: architecture, interface, deployment, and iteration, because the best builders stay around after launch. Propeida, my exam-prep platform, served 250+ active users in its first week. I've shipped Web3 hackathon projects, e-commerce storefronts, and full marketing sites, and the same principles hold across all of them: clarity over cleverness, speed over perfection, and the discipline to keep maintaining long after the excitement fades. If you need someone who treats your product like their own, from the first commit to the hundredth fix, I'm open to the right collaboration."
+    statement: "I build the product, then I make people notice it.",
+    paragraph: "Fullstack developer and AI engineer from Nigeria. I ship websites and web apps end to end — design, code, deployment — and I direct AI commercials with the same discipline: clear framing, consistent characters, and a product people remember. One person, both sides of the launch."
   },
 
   footer: {
