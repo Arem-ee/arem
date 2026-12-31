@@ -8,14 +8,13 @@
 window.SITE = {
   brand: {
     name: "Arem",
-    description: "Fullstack developer and AI engineer working remotely. I build products end to end, from architecture to shipped code."
+    description: "Software engineering across interface design, backend architecture, and cloud infrastructure. Freelance and retainer web builds, working remotely."
   },
 
   navigation: [
     { label: "Work", href: "index.html#work" },
     { label: "About", href: "index.html#statement" },
     { label: "Services", href: "index.html#services" },
-    { label: "AI Video", href: "https://arem-ai-creator.vercel.app/" },
     { label: "Design", href: "/design.html" },
     { label: "Contact", href: "index.html#contact" }
   ],
@@ -23,13 +22,13 @@ window.SITE = {
   hero: {
     headlineLeft: "AREM",
     headlineRight: "",
-    subtextLeft: "I'm Arem (Toromade Abdulrahman), a fullstack developer and AI engineer. I build products end to end, from architecture to shipped code.",
-    subtextRight: "Working remotely. Open to freelance web builds and AI commercial work."
+    subtextLeft: "I'm Arem (Toromade Abdulrahman). Software engineering across interface design, backend architecture, and cloud infrastructure.",
+    subtextRight: "Working remotely. Open to freelance and retainer web builds."
   },
 
   remainingBody: {
-    statement: "I build the product, then I make people notice it.",
-    paragraph: "Fullstack developer and AI engineer from Nigeria. I ship websites and web apps end to end — design, code, deployment — and I direct AI commercials with the same discipline: clear framing, consistent characters, and a product people remember. One person, both sides of the launch."
+    statement: "Software engineering across interface design, backend architecture, and cloud infrastructure.",
+    paragraph: "Fullstack developer from Nigeria, working remotely with React, TypeScript, Node and PHP. I handle interface, backend, payments, booking and deployment end to end, so the site is ready for real customers, not just for show."
   },
 
   footer: {
